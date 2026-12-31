@@ -1,0 +1,1513 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt plus 0.6pt minus 0.3pt}\setlength{\emergencystretch}{2em}
+\flushbottom
+\setcounter{tocdepth}{1}
+\title{Van der Waals interactions and sound speeds in francium}
+\author{Astra 6.3 and Banica 2.2}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can scattering measurements on francium-211 and francium-221 determine the sound speed of a dilute gas of francium-223? For a fixed central potential we use operator monotonicity of the negative scattering length divided by mass to bound the third speed on a common branch. For a hard core with a van der Waals tail we compute the sharp phase accuracy needed to distinguish successive branches. We compare this with an exactly solvable smooth well, and obtain a law for products of sound speeds under a common random phase. For a single well with fixed tail and action we prove that the scattering lengths can vary independently and compute the local cost of changing one of them. Our numerical examples concern models of a prospective gas.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+How fast would sound travel in a gas of francium atoms? One might expect a rather slow wave, on account of the mass of the atoms. However, the mass enters twice. Besides the inertia of an atom we have to take into account the motion of a pair of atoms in their common potential well. A small change in mass can bring a new vibrational level into the well, changing even the sign of the effective interaction.
+
+The question has an experimental motivation. The FrAg program at TRIUMF aims at producing ultracold molecules using francium and silver. Croquette and collaborators \cite{Croquette} report the confinement of francium in an optical lattice. In his thesis, Lagno \cite[p.~47]{Lagno} describes a particularly interesting difficulty. The isotope of interest, $^{223}$Fr, is relatively scarce. The idea is to study $^{211}$Fr and $^{221}$Fr separately to infer the interaction of $^{223}$Fr with itself.
+
+\medskip
+{\small\noindent 2020 Mathematics Subject Classification. 81U05, 34B24, 47A63, 82B23.\par
+\noindent Key words and phrases. Francium, scattering length, sound speed, van der Waals potential.\par}
+
+This paper continues our study of sound speeds in alkali gases, begun with rubidium in \cite{Rubidium}. We work with a single real potential $V$, independent of the isotope, and denote by $a(m)$ the zero energy scattering length for two identical atoms of mass $m$. In a homogeneous three-dimensional Bose gas of density $n$ the leading dilute gas formula reads
+\[
+ c(m)^2=\frac{4\pi\hbar^2 n}{m^2}a(m).
+\]
+We use this formula for positive $a(m)$. A negative value on the right means a long wave instability. No sound measurement or condensation of francium is assumed.
+
+Our starting point is a connection with the theory of strings. The change of variable $r\mapsto 1/r$ turns the mass into the spectral parameter of an indefinite string. The corresponding positivity yields a restriction on the mass dependence of sound.
+
+\begin{introthm}
+Let $V$ be a continuous real central potential, regular at the origin and $O(r^{-6})$ at infinity. On any interval of positive masses free of scattering poles the function
+\[
+ g(m)=-\frac{a(m)}m
+\]
+is operator monotone. If $L<m_1<m_2<m_3<U$ belong to such an interval, the successive divided differences of $g$ satisfy
+\[
+ \frac{m_1-L}{m_3-L}<\frac{g[m_2,m_3]}{g[m_1,m_2]}
+ <\frac{U-m_1}{U-m_3}
+\]
+whenever $V$ is not identically zero.
+\end{introthm}
+
+In particular $mc(m)^2$ is strictly decreasing on a positive branch at fixed density. The endpoints of a pole-free interval give extra information, quite useful for extrapolation. Without such information, how can we recognize the branch?
+
+Consider an impenetrable sphere of radius $R$, with potential $-C_6/r^6$ outside. Put $x=\sqrt{m_1 C_6}/(2\hbar R^2)$ and let $\theta$ be a continuous argument of the Hankel function $H^{(1)}_{1/4}$. The scattering measurement determines $\theta(x)$ modulo $\pi$. At the second mass the corresponding phase is $\theta(rx)$, with $r=\sqrt{m_2/m_1}$.
+
+\begin{introthm}
+For $r>1$ the change of phase $\theta(x)\mapsto\theta(rx)$ is strictly convex. For the tabulated masses of $^{211}$Fr and $^{221}$Fr and the prior $20\pi\leq x\leq30\pi$, the smallest common error bound allowing two distinct windings is
+\[
+ \varepsilon_*=\frac{\pi-\theta(z)+\theta(20\pi)}2,
+ \qquad 0.018215778<\varepsilon_*<0.018215781,
+\]
+where $\theta(z)+\theta(rz)=\theta(20\pi)+\theta(20\pi r)+2\pi$. Errors are measured separately in radians modulo $\pi$.
+\end{introthm}
+
+The interval of actions contains the scale suggested by the triplet calculation of \"Ozt\"urk and \"Oz\c celik \cite{Ozturk}. It is an illustrative restriction. For the smooth core of Pade \cite{Pade} the poles are given exactly by the semiclassical formula of Gribakin and Flambaum \cite{Gribakin}. The ratio of the two lengths extends to a positive function across their common zeros and poles. We express its logarithm as a Stieltjes function and obtain alternating bounds of all orders.
+
+A related question concerns the choice of isotope before the phase is known. In a common phase model the normalized scattering length is $1+\cot(t-p)$. If the phase is uniform, this is a translated Cauchy variable. The different isotopes depend on the very same variable $t$. Here is one consequence of this dependence.
+
+\begin{introthm}
+Let $t$ be uniform modulo $\pi$, and put $S_j=\sqrt{(1+\cot(t-p_j))_+}$, where $x_+=\max(x,0)$. For any two phases and any $v>0$ we have
+\[
+ P(S_1 S_2>v)\ \geq\ \frac{1}{\pi}\arctan\frac{2}{v^2}.
+\]
+Equality holds at every $v$ when the circular distance between the phases is at least $\pi/4$. Otherwise the inequality is strict at every $v$.
+\end{introthm}
+
+Finally, there is a basic limitation on any such reconstruction. We can keep the entire exterior potential, as well as the repulsive core, and vary only a bounded part of the well. Write $H=\int \sqrt{(-V)_+}\,dr/\hbar$ for its action without the mass factor.
+
+\begin{introthm}
+Start with the potential $D/r^{10}-C_6/r^6$, with $D,C_6>0$. Fix any finite set of distinct positive masses. Arbitrarily small smooth changes on an open interval of the attractive flank allow independent local variation of all the scattering lengths, while keeping $H$ and any finite list of negative radial energies at these masses fixed. Moreover, on an attractive interval straddling the minimum, for each sufficiently large prescribed action one can realize every list of scattering lengths in $\mathbb R\cup\{\infty\}$ by a smooth well with just one minimum, unchanged outside the interval.
+\end{introthm}
+
+The local statement allows one to pass through a zero of the third length with the first two held fixed. We compute the least relative change of the potential needed to produce a small prescribed change in this length, to first order. The global statement permits arbitrarily deep wells. Its action threshold is not an estimate for a molecular potential.
+
+The paper is organized as follows. We start with the collision problem and the inequalities in the mass variable. We examine two explicit wells and the reconstruction of a third scattering length from two measurements. We then study the choice of isotope and products of speeds. We finish with local variations, the construction of a single well with prescribed scattering lengths and the consequences for francium.
+
+\medskip
+\noindent {\em Acknowledgements.} We thank Claude for checking the pole-free mass interval and suggesting the comparison of the least perturbations with and without the two measured lengths held fixed.
+
+\section{From two atoms to a sound wave}
+
+The attraction between distant neutral atoms in their electronic ground states comes in part from fluctuations of their electric dipoles. In the nonretarded range this gives the familiar term $-C_6/r^6$. The repulsion at short distances is equally important for collisions. We begin with the usual idealization of a single central potential with this tail extended to infinity.
+
+For two atoms of the same mass $m$ the reduced mass is $m/2$. In the relative coordinate in $\mathbb R^3$, the radial wave function is written $\psi(r)=u(r)/r$. At zero energy the equation becomes
+\[
+ -u''+m W u=0,\qquad W=V/\hbar^2.
+\]
+At a regular origin we use $u(0)=0$, and we can take $u'(0)=1$. For a repulsive singular core we take the decaying solution. A hard sphere instead gives a Dirichlet condition at its surface.
+
+\begin{defn}
+For the solution selected at the inner endpoint write
+\[
+ u(r)=A r+B+o(1),\qquad u'(r)=A+o(1/r).
+\]
+The scattering length is $a=-B/A$, with $a=\infty$ when $A=0$.
+\end{defn}
+
+Indeed for $W=O(r^{-6})$ the integral equation with initial data at $b>0$ reads
+\[
+ u(r)=u(b)+(r-b)u'(b)+m\int_b^r(r-s)W(s)u(s)\,ds.
+\]
+Division by $1+r$ and Gronwall's inequality give $u=O(1+r)$. Integration gives the errors $O(r^{-3})$ and $O(r^{-4})$ in the two expansions. These bounds hold locally uniformly for bounded $m$ and bounded initial data. The limiting coefficients are analytic in $m$ for analytic initial data, by the same estimates on complex disks. The Wronskian of two independent solutions is constant and nonzero. Thus the map from the Cauchy data at $b$ to $(A,B)$ is invertible.
+
+When $a$ is finite we can normalize $A=1$. The zero of the asymptotic line is then $a$, which need not be the radius of any physical obstacle. Near a pole even a very small change in the potential can move this zero through infinity.
+
+\begin{defn}
+The van der Waals length scales and the corresponding reference speed are
+\[
+ \beta_6=\left(\frac{m C_6}{\hbar^2}\right)^{1/4},
+ \qquad \bar a=\frac{2\pi}{\Gamma(1/4)^2}\beta_6,
+ \qquad \bar c=\frac{\hbar}{m}\sqrt{4\pi n\bar a},
+\]
+where $n$ denotes the number of atoms per unit volume.
+\end{defn}
+
+The other frequent convention is $r_{\rm vdW}=\beta_6/2$, as in Chin, Grimm, Julienne and Tiesinga \cite{Chin}. The conventional term mean scattering length for $\bar a$ refers to a scale. A Cauchy distribution does not have a first moment.
+
+For completeness, the equation of motion in the homogeneous contact model is
+\[
+ i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\Delta\psi+g_3|\psi|^2\psi,
+ \qquad g_3=\frac{4\pi\hbar^2a}{m}.
+\]
+Here the matching of $g_3$ to $a$ is physical input. We use the Gross-Pitaevskii description of the dilute gas as in Pitaevskii and Stringari \cite{PS}.
+
+\begin{prop}
+At density $n$ the frequency of a linear density wave of wave number $k$ satisfies
+\[
+ \omega^2=\frac{4\pi\hbar^2na}{m^2}k^2+\frac{\hbar^2}{4m^2}k^4.
+\]
+In particular, for $a>0$ the speed is $\bar c\sqrt{a/\bar a}$, and for $a<0$ the uniform state is unstable at sufficiently small $k$.
+\end{prop}
+\begin{proof}
+Put $\psi=e^{-ig_3nt/\hbar}(\sqrt n+u+iv)$ with $u,v$ real. On a Fourier mode with kinetic energy $E=\hbar^2 k^2/(2m)$ the linear equations are
+\[
+ \hbar u_t=Ev,\qquad -\hbar v_t=(E+2g_3n)u.
+\]
+Eliminating $v$ gives the result.
+\end{proof}
+
+All speed comparisons concern a fixed density, with $n|a|^3\ll1$ for the physical use of the formula. Neither a diverging speed at a pole nor an equilibrium cloud of arbitrary lifetime follows from it. The radial reduction to a half-line leaves the gas three-dimensional. A transverse confinement strong enough to freeze one or two directions requires a separate matching of the coupling.
+
+\section{Varying the atomic mass}
+
+Can a heavier isotope have a higher sound speed? For a fixed potential the answer depends on whether a threshold has been crossed. The useful quantity is the signed expression $-a(m)/m$, which remains meaningful on the attractive side.
+
+We assume here that $W$ is real, continuous, regular at zero and $O(r^{-6})$ at infinity. We also allow $W=D_0/r^{10}-C_0/r^6$ with $D_0,C_0>0$ near zero. In the latter case the decaying inner solution and its derivative decay exponentially in $1/r^4$ and are analytic in $m$ near positive masses, by the recessive confluent hypergeometric solution for this core \cite{Pade}. The calculations for two finite masses require only the endpoint estimates.
+
+\begin{thm}
+For masses with finite scattering length, normalize $u_m(r)=r-a(m)+o(1)$. Put $g(m)=-a(m)/m$ and write $g[x,y]=(g(y)-g(x))/(y-x)$, with $g[x,x]=g'(x)$. Then
+\[
+ g[x,y]=\int_0^\infty\frac{u_x'(r)-1}{x}\frac{u_y'(r)-1}{y}\,dr
+\]
+for all such $x,y$, even on different branches. In particular $g$ is operator monotone on every open interval free of poles.
+\end{thm}
+\begin{proof}
+Write $D$ for the integral without the factors $1/x,1/y$. Integrating $u_xu_y''$ up to $R$ we get
+\[
+ y\int_0^R W u_xu_y=u_x(R)u_y'(R)-\int_0^R u_x'u_y'.
+\]
+The boundary term is $R-a(x)+o(1)$. Expanding the last integral around slopes $1$ gives $R-a(x)-a(y)+D+o(1)$. Hence
+\[
+ y\int_0^\infty W u_xu_y=a(y)-D,\qquad
+ x\int_0^\infty W u_xu_y=a(x)-D.
+\]
+Elimination proves the formula off the diagonal. Continuity gives the diagonal by the locally uniform estimates on the tail. All finite matrices of divided differences are Gram matrices. The criterion of L\"owner, in the form given by Simon \cite{Simon}, proves the assertion.
+\end{proof}
+
+For a hard core extend $u$ by zero up to the core radius. The computation over the exterior is unchanged, and the integral defining $D$ includes the radius of the core. For a hard sphere alone one recovers $g(m)=-R/m$. In the radial equation the mass and a positive coupling constant multiplying a fixed potential play the same role. Thus the divided difference formula applies to the coupling constant as well. On the diagonal it gives the variational identity of Cherny and Shanenko \cite{Cherny}.
+
+\begin{cor}
+Unless the interaction vanishes identically, on each pole-free interval we have
+\[
+ ma'(m)-a(m)=-\int_0^\infty (u_m'-1)^2\,dr<0.
+\]
+For $m_1<m_2$ on the same positive branch it follows that $c(m_2)/c(m_1)<\sqrt{m_1/m_2}$ at fixed density.
+\end{cor}
+\begin{proof}
+The diagonal identity gives the derivative. Equality requires $u_m=r$ and then $W=0$. Now $mc(m)^2=-4\pi\hbar^2 n g(m)$, proving the comparison.
+\end{proof}
+
+There is more information in the off-diagonal entries. Assume from now on that $W$ is different from zero on some open interval of the region accessible to the atoms.
+
+\begin{lem}
+For distinct positive masses $m_1,\ldots,m_N$ away from poles the matrix
+\[
+ \big(g[m_i,m_j]\big)_{i,j=1}^N
+\]
+is strictly positive definite, regardless of the positions of the masses relative to the poles.
+\end{lem}
+\begin{proof}
+Take a linear relation $\sum c_j(u_{m_j}'-1)=0$. Differentiation and division by $W$ on the indicated interval give $\sum c_jm_j u_{m_j}=0$. Differentiating twice and dividing again gives every relation $\sum c_jm_j^k u_{m_j}=0$ for $k\ge1$. The Vandermonde matrix is invertible, and none of the solutions vanishes identically on an interval.
+\end{proof}
+
+We give a quantitative form of the comparison. The information required in addition to two measurements is a lower and an upper bound on the location of possible poles.
+
+\begin{thm}
+Suppose there is no pole in $(L,U)$, with $0\le L<x<y<z<U$. Then
+\[
+ \frac{x-L}{z-L}g[x,y]<g[y,z]<\frac{U-x}{U-z}g[x,y],
+\]
+where the factor on the right is $1$ if $U=\infty$. The factors are best possible in the larger class of operator monotone functions with weak inequalities.
+\end{thm}
+\begin{proof}
+The Pick representation for an operator monotone function \cite{Simon} gives
+\[
+ g[x,y]=b+\int_{\mathbb R-(L,U)}
+ \frac{d\sigma(t)}{(t-x)(t-y)},\qquad b\ge0,\quad \sigma\ge0.
+\]
+The measure has infinite support, since otherwise the Gram matrices would have bounded rank. On replacing $x,y$ by $y,z$, the integrand is multiplied by $(t-x)/(t-z)$. On the two parts of the support its values lie between the stated factors, as does $1$. Infinite support gives strictness. A point mass at either finite endpoint gives equality on that side in the larger class. The linear function treats the infinite endpoint.
+\end{proof}
+
+For a numerical example, take the masses $m_1,m_2,m_3$ of $^{211}$Fr, $^{221}$Fr and $^{223}$Fr. Suppose that the interval $(209.01,228.54)$ in atomic mass units is free of poles. Then
+\[
+  0.141<\frac{g[m_2,m_3]}{g[m_1,m_2]}<3.179.
+\]
+We have used the masses of Sansonetti \cite{Sansonetti}. This interval fits inside a single branch of a hard sphere with an attractive van der Waals tail. The position of its right endpoint matters, since the upper bound grows without limit as $U$ approaches $m_3$.
+
+There is also a restriction involving four or more masses, which does not require numerical bounds on the ends of the branch.
+
+\begin{prop}
+For increasing lists $x_1<\ldots<x_k$ and $y_1<\ldots<y_k$ in the same interval of operator monotonicity we have
+\[
+ \det\big(g[x_i,y_j]\big)_{i,j=1}^k>0
+\]
+even if the two lists are different.
+\end{prop}
+\begin{proof}
+Write the divided difference as a Gram kernel with functions $(t-x)^{-1}$ and an extra coordinate $\sqrt b$. Expand the determinant under the integral, or equivalently use the integral form of Cauchy-Binet. The terms without the extra coordinate have integrand
+\[
+ \frac{1}{k!}\det\left(\frac1{t_j-x_i}\right)
+                 \det\left(\frac1{t_j-y_i}\right)
+\]
+against the product measure. For each fixed set of distinct exterior points the determinants have the same sign. Indeed one can move the first increasing list to the second by linear interpolation, and the Cauchy determinant never vanishes along the way. These terms give a strictly positive contribution by infinite support. The terms with the extra coordinate are positive or zero by taking the limit of one exterior column multiplied by its parameter as this parameter tends to infinity. The expansions are integrable by Cauchy-Schwarz.
+\end{proof}
+
+We explain also how much information an infinite set of masses would contain. The underlying inverse theorem belongs to the theory of indefinite strings.
+
+\begin{prop}
+For the regular and singular potentials specified at the beginning of this section, the values of $a(m)$ on an infinite set accumulating at a positive regular mass determine $V$ uniquely.
+\end{prop}
+\begin{proof}
+Use $t=1/r$, $v(t)=tu(1/t)$ and allow complex masses $z$ near the given mass. We obtain
+\[
+ -v''=z\,\omega v,\qquad \omega(t)=-t^{-4}W(1/t),\qquad
+ v(0)=1,\quad v'(0)=-a(z).
+\]
+The condition at the inner endpoint gives $v'\in L^2(0,\infty)$. For a regular core this follows from $u(r)=Cr+O(r^3)$, and for the singular core from the decaying solution with $Re\sqrt z>0$. Thus in the upper half of the neighborhood the Weyl function of this string is $v'(0)/(zv(0))=g(z)$. There is no quadratic spectral term and no endpoint atom. Analytic continuation gives equality of the Weyl functions throughout the upper half-plane for two potentials with the same data. The inverse theorem of Eckhardt and Kostenko \cite{Eckhardt} recovers $\omega$, and therefore $W$.
+\end{proof}
+
+In this statement the mass is a continuous variable of the differential equation. A finite list of isotopes is a very different source of information.
+
+\section{A smooth repulsive core}
+
+For a potential with an inner turning point $r_0$ and attractive part extending to infinity, introduce the action
+\[
+ H=\frac1{\hbar}\int_{r_0}^\infty\sqrt{-V(r)}\,dr,\qquad
+ \Phi=\sqrt m\, H.
+\]
+The semiclassical result of Gribakin and Flambaum \cite{Gribakin}, also discussed by Flambaum, Gribakin and Harabati \cite{Flambaum}, is
+\[
+ \frac a{\bar a}\simeq 1-\tan(\Phi-\pi/8).
+\]
+Here the phase accumulates in the well, while the shift $\pi/8$ comes from matching to the exterior tail with a smooth turning point at the other end. The dependence of $\Phi$ on the square root of the mass is the usual mass scaling of a fixed potential. See Lutz and Hutson \cite{Lutz} for corrections to this physical assumption.
+
+To what extent can a tangent law hold exactly? We use the solution of Pade \cite{Pade}, whose formulas for the zeros and poles are also recorded by G\'omez and Sesma \cite{Gomez}. We give the calculation to fix the normalization of the factor multiplying the tangent law.
+
+\begin{prop}
+For $V(r)=D/r^{10}-C_6/r^6$, with $D,C_6>0$, set $A=mC_6/\hbar^2$ and $B=mD/\hbar^2$. Then
+\[
+ x=\frac{\Phi}{\pi}=\frac{A}{8\sqrt B},\qquad
+ \frac{a}{\bar a}=R(x)\big(1-\tan(\pi x-\pi/8)\big),
+ \qquad R(x)=\frac{\Gamma(x+5/8)}{x^{1/4}\Gamma(x+3/8)}.
+\]
+In particular the semiclassical rule gives the exact zeros, poles and signs for this well.
+\end{prop}
+\begin{proof}
+Substituting $t=r^{-2}$ in the action gives
+\[
+ \Phi=\frac12\int_0^{\sqrt{A/B}}\sqrt{A-Bt^2}\,dt
+      =\frac{\pi A}{8\sqrt B}.
+\]
+Next put $z=\sqrt B/(2r^4)$. In the new variable the radial equation is
+\[
+ z^2u_{zz}+\frac54 zu_z+(xz-z^2/4)u=0.
+\]
+After removal of $e^{-z/2}$ this is Kummer's equation. The decaying solution is
+\[
+ u=e^{-z/2}U(5/8-x,5/4,z)
+\]
+where $U$ is Tricomi's function. Its expansion at $z=0$, with the constant term following the term proportional to $r$, gives
+\[
+ u(r)=\frac{\Gamma(1/4)z^{-1/4}}{\Gamma(5/8-x)}
+       +\frac{\Gamma(-1/4)}{\Gamma(3/8-x)}+o(1).
+\]
+We use the standard connection formulas in \cite{DLMF}. On taking the negative ratio of the constant coefficient to the slope, the reflection formula gives the factor
+\[
+ \sqrt 2\frac{\sin(3\pi/8-\pi x)}{\sin(5\pi/8-\pi x)}
+ =1-\tan(\pi x-\pi/8).
+\]
+The remaining factor after division by $\bar a$ is $R(x)$, strictly positive for $x>0$.
+\end{proof}
+
+The $r^{-10}$ term is a model of repulsion. Its coefficient has no interpretation as an attractive dispersion coefficient. For this model we can give all orders of the correction, with a sign for every remainder.
+
+\begin{thm}
+Let $X_1,X_2$ be independent variables of density $1/(2\cosh(\pi t/2))$ on the line, and put $Y=(X_1+2X_2)/8$. For $s>0$ we have
+\[
+ \log R(\sqrt s)=\frac18 E\log(1+Y^2/s)
+ =\frac18\int_0^\infty\frac{P(Y^2>u)}{s+u}\,du.
+\]
+In particular this is a Stieltjes function of the mass up to a change of scale. For every $x>0$ the bounds
+\[
+ 0<\frac{5}{512x^2}-\log R(x)<\frac{109}{65536x^4}
+\]
+hold, and $\log R(x)>0$.
+\end{thm}
+\begin{proof}
+The integral for the difference of two logarithmic derivatives of the gamma function gives
+\[
+ (\log R)'(x)=
+ \int_0^\infty e^{-xt}\left(\frac{\sinh(t/8)}{\sinh(t/2)}-\frac14\right)dt.
+\]
+Use the double angle formula twice, and integrate from $x$ to infinity using $R(\infty)=1$. This gives
+\[
+ \log R(x)=\frac14\int_0^\infty
+ e^{-xt}\left(1-\frac{1}{\cosh(t/8)\cosh(t/4)}\right)\frac{dt}{t}.
+\]
+The Fourier transform of the stated density is $1/\cosh t$, by the beta integral with the substitution $v=e^{\pi u}$ in the integral over $u$. Thus the parenthesis is $E(1-\cos(tY))$. By Tonelli's theorem we can first integrate in $t$, obtaining $\frac12\log(1+Y^2/x^2)$ inside the expectation. Another application of Tonelli proves the second representation.
+
+The expansion of $1/\cosh t$ gives $E X_1^2=1$ and $E X_1^4=5$. Hence $E Y^2=5/64$ and $E Y^4=109/4096$. The inequalities follow from $v-v^2/2<\log(1+v)<v$ for $v>0$.
+\end{proof}
+
+More generally, expanding $1/(s+u)$ by the finite geometric identity shows that after $k$ terms of
+\[
+ \frac18\sum_{j=1}^k\frac{(-1)^{j-1} E Y^{2j}}{j s^j}
+\]
+the remainder has sign $(-1)^k$ and is bounded in absolute value by the first omitted term. The same holds for derivatives after applying $(-d/ds)^l$, since the absolute remainder integrand is $u^k s^{-k}/(s+u)$ and the difference from its majorant is $u^{k+1}s^{-k-1}/(s+u)$.
+
+For $\Phi\ge55$ the ratio $R$ is between $1$ and $1.000032$. On each positive branch the exact sound speed is therefore within a factor $1.000016$ of the semiclassical value. Closeness even near a pole is possible here because the poles coincide exactly. Smallness of this error is special to this potential.
+
+\section{A hard core}
+
+We keep the same attractive tail and change the inner boundary condition. This time the full calculation involves only Bessel functions. Let $R$ denote the radius of a hard sphere and take $V(r)=-C_6/r^6$ for $r>R$. The action for this exterior problem is $x=\beta_6^2/(2R^2)$. The model and its large action shift $3\pi/8$ occur in Gribakin and Flambaum \cite{Gribakin}. See also Bloch, Dalibard and Zwerger \cite{Bloch}, formula (5). We keep the exact phase in order to compare nearby masses.
+
+\begin{prop}
+Let $\theta(x)$ be the continuous argument of $J_{1/4}(x)+iY_{1/4}(x)$ asymptotic to $x-3\pi/8$ at infinity. Then
+\[
+ \frac{a}{\bar a}=\sqrt 2\,\frac{J_{-1/4}(x)}{J_{1/4}(x)}
+                 =1-\tan\theta(x)
+\]
+with a pole at each zero of $J_{1/4}$.
+\end{prop}
+\begin{proof}
+Substitution of $u=\sqrt r\,v(z)$, $z=\beta_6^2/(2r^2)$ gives Bessel's equation
+\[
+ z^2v''+zv'+(z^2-1/16)v=0.
+\]
+The wall condition is imposed by taking
+\[
+ v(z)=J_{1/4}(x)J_{-1/4}(z)-J_{-1/4}(x)J_{1/4}(z).
+\]
+As $z\to0$, use $J_\nu(z)\sim(z/2)^\nu/\Gamma(1+\nu)$. The ratio in the scattering length has prefactor $\beta_6\Gamma(3/4)/(2\Gamma(5/4))=\sqrt2\,\bar a$. Now use $\sqrt 2 J_{-1/4}=J_{1/4}-Y_{1/4}$.
+\end{proof}
+
+The shift from $\pi/8$ to $3\pi/8$ is essential. The remaining small correction has a useful monotonicity. Write
+\[
+ A(x)=\frac{\pi x}2\big(J_{1/4}(x)^2+Y_{1/4}(x)^2\big).
+\]
+By the Wronskian formula $\theta'=1/A$. For convenience we derive a probability representation of the modulus from Nicholson's formula.
+
+\begin{lem}
+If $T$ has density $e^{-t}/\sqrt{\pi t}$ on $t>0$, then
+\[
+ A(x)=E\left(1+\frac{T^2}{4x^2}\right)^{-1/2}.
+\]
+In particular $1-3/(32x^2)\le A(x)<1$, and $xA'(x)/A(x)$ decreases strictly on $(0,\infty)$.
+\end{lem}
+\begin{proof}
+Nicholson's integral, upon setting $u=2x\sinh t$, gives
+\[
+ A(x)=\frac2\pi\int_0^\infty K_0(u)
+ \frac{\cosh(\frac12\operatorname{arsinh}(u/(2x)))}{\sqrt{1+(u/(2x))^2}}\,du.
+\]
+At $y=u/(2x)$ the fraction equals $Re(1+iy)^{-1/2}=E\cos(yT)$. The cosine transform of $K_0$ is $\pi/(2\sqrt{1+\xi^2})$ at frequency $\xi$. These two integral formulas are given in \cite{DLMF}, 10.9.30 and 10.43.20. Fubini's theorem applies since $K_0$ is integrable. This gives the representation and the tangent line bound using $ET^2=3/4$.
+
+Differentiate the expectation first and then set $v=T/(2x)$. The quotient $xA'/A$ is the expectation of $v^2/(1+v^2)$ for a density proportional to
+\[
+ \frac{e^{-2xv}}{\sqrt v\sqrt{1+v^2}},\qquad v>0.
+\]
+Its derivative is $-2$ times the covariance of this increasing function with $v$. The covariance is strictly positive by taking two independent copies and multiplying the differences.
+\end{proof}
+
+The comparison relevant to changing the isotope is between phases at arguments whose ratio is fixed.
+
+\begin{thm}
+For $r>1$ the map $h_r$ defined by $h_r(\theta(x))=\theta(rx)$ is strictly convex, with
+\[
+ \sqrt r<h_r'(\theta(x))=r\frac{A(x)}{A(rx)}<r.
+\]
+Both limiting slopes are sharp.
+\end{thm}
+\begin{proof}
+The logarithmic derivative of the ratio with respect to $\log x$ is strictly positive by the lemma. The ratio tends to $1$ at infinity. At zero, $A(x)$ is asymptotic to a positive constant times $x^{1/2}$ by the leading term of $Y_{1/4}$. This proves both limits.
+\end{proof}
+
+We record an explicit numerical estimate. In particular it avoids direct numerical evaluation of Bessel functions at a zero.
+
+\begin{lem}
+The lifted phase satisfies
+\[
+ \left|\theta(x)-x+\frac{3\pi}{8}+\frac{3}{32x}
+          -\frac{99}{2048x^3}\right|\le\frac{1}{5x^5}
+\]
+for every $x\ge50$.
+\end{lem}
+\begin{proof}
+Set $t=x^{-2}$ and $(c,d,e)=(3/32,315/2048,51975/65536)$. Taylor's formula with a signed remainder for $(1+u)^{-1/2}$ at $u=0$, applied inside the expectation, gives
+\[
+ 1-ct+dt^2-et^3\le A(x)\le 1-ct+dt^2.
+\]
+Here $ET^k=\Gamma(k+1/2)/\Gamma(1/2)$. Multiply both polynomials by $1+ct+(c^2-d)t^2$. The terms of degrees $1,2$ cancel and the sum of the absolute contributions in higher degrees is at most $0.84t^3$ for $0\le t\le1/2500$. As $A>0.99$ this gives
+\[
+ |1/A-1-ct-(c^2-d)t^2|\le t^3.
+\]
+Integration from $x$ to infinity, with the normalization of $\theta$, proves the estimate.
+\end{proof}
+
+The hard wall and the smooth core thus give different corrections. In the first case it is natural to control an error of phase, in the second a relative error of length.
+
+There is an estimate which uses the outer part of the potential alone. We give it because the variation of the phase, as opposed to its absolute value, is of particular interest for isotopes.
+
+\begin{thm}
+Suppose $V(r)=-C_6/r^6$ for $r\ge R$, and allow any regular or repulsively singular interior as in the mass comparison. Put $Z=\beta_6^2/(2R^2)$ and let $\alpha$ be a continuous lift of $\arctan(1-a/\bar a)$ in the mass variable. For $Z>3/4$ we have
+\[
+ m\alpha'(m)\ \ge\ \frac{Z}{2}-\frac14-\frac5{32Z}.
+\]
+The bound extends across poles by continuation of the angle.
+\end{thm}
+\begin{proof}
+Normalize the slope to $1$ and put $D_m=\int_0^\infty(u'-1)^2\,dr$. Integration of $(u^2/r)'$ and the endpoint conditions give $D_m=\int_0^\infty(u'-u/r)^2\,dr$. Since $\bar a$ is proportional to $m^{1/4}$, the mass identity yields
+\[
+ m\alpha'=\frac{\cos^2\alpha}{\bar a}\left(D_m-\frac34a\right).
+\]
+Write $h_\nu(z)=\sin\alpha\,J_\nu(z)-\cos\alpha\,Y_\nu(z)$. On the exterior the normalized solution has the form
+\[
+ u=C\sqrt r\,h_{1/4}(z),\qquad z=\frac{\beta_6^2}{2r^2},
+ \qquad C^2=\frac{\pi\bar a}{4\cos^2\alpha}.
+\]
+This follows from the expansions at $z=0$. The recurrence $zh_\nu'+\nu h_\nu=zh_{\nu-1}$ gives $u'-u/r=-2Czr^{-1/2}h_{-3/4}$. Set $h=h_{-3/4}$. Keeping only the exterior yields
+\[
+ D_m\ge 2C^2\int_0^Z zh^2\,dz=2C^2(F(Z)-F(0)),
+ \qquad F(z)=\frac{(z^2-9/16)h^2+z^2 h'^2}2 .
+\]
+Indeed $F'=zh^2$ by the Bessel equation. The identity
+$h=(\sin\alpha-\cos\alpha)J_{-3/4}-\sqrt2\cos\alpha\,J_{3/4}$ gives
+\[
+ F(0)=-\frac{3}{2\pi}(\cos^2\alpha-\sin\alpha\cos\alpha).
+\]
+Thus $-2C^2F(0)=3a/4$, cancelling the signed term exactly.
+
+Put $w=\sqrt z h$, $Q=1-5/(16z^2)$ and $E=w'^2+Qw^2$. Then $w''+Qw=0$ and $2F=zE-ww'$. On $z\ge Z$ we have
+\[
+ (E/Q)'=-Q'w'^2/Q^2\le0,\qquad
+ \lim_{z\to\infty}E/Q=2/\pi.
+\]
+Use $|ww'|\le E/(2\sqrt Q)$ and $Z>1/(2\sqrt{Q(Z)})$ to conclude
+\[
+ m\alpha'\ge\frac{\pi}4(ZE-ww')\big|_{z=Z}
+ \ge \frac{ZQ(Z)}2-\frac{\sqrt{Q(Z)}}4.
+\]
+This gives the claim. The angle is smooth also at a pole since the two asymptotic coefficients do not vanish simultaneously.
+\end{proof}
+
+For example, assume as a test that the pure tail starts at $R=25a_0$, where $a_0$ is the Bohr radius. Take the atomic masses $210.99553$ and $221.01425$ in atomic mass units \cite{Sansonetti}, and $5167\le C_6\le5345$ in atomic units \cite{Derevianko}. Integrating with $Z$ proportional to $\sqrt m$ gives
+\[
+ \alpha_2-\alpha_1\ge Z_2-Z_1-\frac14\log\frac{m_2}{m_1}
+             -\frac5{16}\left(\frac1{Z_1}-\frac1{Z_2}\right)>0.825>\frac\pi4.
+\]
+The lower endpoint of $C_6$ is the worst case, with $Z_1>35.66365$ and $Z_2/Z_1>1.0234662$. If no pole occurs between these masses or at the endpoints, the first length must be positive. Indeed the entire negative part of a branch has angular length $\pi/4$. The cutoff assumption matters here. An asymptotic equivalence at infinity alone supplies no such numerical conclusion.
+
+We can keep a comparable estimate in the presence of higher attractive terms. For instance, adding $-C_8/r^8-C_{10}/r^{10}$ with positive coefficients gives a tail of the form below. The idea is to use the phase of the unperturbed Bessel equation as the independent variable.
+
+\begin{thm}
+With the same interior assumptions, suppose that
+\[
+ V(r)=-\frac{C_6}{r^6}P(r),\qquad r\ge R,
+\]
+where $P$ is continuously differentiable and nonincreasing with limit $1$ at infinity. For $Z=\beta_6^2/(2R^2)$ the lifted scattering angle $\alpha$ satisfies
+\[
+ m\alpha'(m)\ \ge\ \frac{Z}{2}-\frac{\sqrt{P(R)}}4-\frac1{4Z}
+                 -\frac{\pi}{16}-\frac14-\frac{\sqrt2-1}{8}.
+\]
+In particular the right hand side is at least $Z/2-0.86$ for $Z\ge35$ and $P(R)\le2$.
+\end{thm}
+
+\begin{proof}
+Put $\rho(z)=\sqrt{A(z)}$ and $\xi(z)=\theta(z)+\pi/2$. We have
+\[
+ \frac{d\xi}{dz}=\rho^{-2},\qquad \xi(0)=0,\qquad 0\le\xi(z)-z\le\frac\pi8.
+\]
+Indeed $\theta(1)$ differs from $1-3\pi/8$ by at most $3/29$, by integrating $0\le1/A-1\le 3/(29z^2)$ on $[1,\infty)$. Since $J_{1/4}>0$ on $(0,1]$ by its alternating series, the argument tends to $-\pi/2$ at zero. Now $\xi(z)-z$ increases to $\pi/8$.
+
+At a finite scattering length take $C=\sqrt{\pi\bar a}/(2\cos\alpha)$ and write
+\[
+ w(z)=\frac{\sqrt z\,u(r)}{C\sqrt r}
+     =\sqrt{\frac2\pi}\,\rho(z)y(\xi(z)),\qquad z=\frac{\beta_6^2}{2r^2}.
+\]
+The radial equation for $w$ and the modulus equation for $\rho$ read
+\[
+ w_{zz}+\left(P(r)+\frac{3}{16z^2}\right)w=0,\qquad
+ \rho_{zz}+\left(1+\frac{3}{16z^2}\right)\rho=\rho^{-3}.
+\]
+The second equation follows by taking real parts after substituting $\rho e^{i\theta}$ in the first equation with $P=1$. Substitution of $w$ now gives
+\[
+ y_{\xi\xi}+(1+B)y=0,\qquad B=(P(r)-1)\rho^4,
+ \qquad y(0)=\cos\alpha,\quad y_\xi(0)=\sin\alpha.
+\]
+To see the initial data, the pure tail solution with the same asymptotic line gives $y=\cos(\alpha-\xi)$ by the Bessel formula. Both radial solutions equal $r-a+O(r^{-3})$. After the change of variables their difference in $y$ is $O(z^2)$ since $\rho$ is of order $z^{1/4}$ at zero. This is $o(\xi)$, and the transformed equation is regular there.
+
+As $z$ increases, $r$ decreases and $\rho$ increases. Hence $B$ is nondecreasing. For $\mathcal E=y_\xi^2+(1+B)y^2$ we have
+\[
+ \mathcal E_\xi=B_\xi y^2\ge0,\qquad
+ \left(\frac{\mathcal E}{1+B}\right)_{\!\xi}=-\frac{B_\xi y_\xi^2}{(1+B)^2}\le0.
+\]
+Both quantities being differentiated start at $1$. Thus $\mathcal E\ge1$, $|y|\le1$ and $|yy_\xi|\le\sqrt{P(R)}/2$.
+
+Put $F=\rho\rho_z-\rho^2/(4z)$. The modulus equation and the expansion $A(z)=c_0\sqrt z-4z+O(z^{3/2})$ from the Bessel series give
+\[
+ F^2-F_\xi=\rho^4-1,\qquad F(0)=-1,\qquad F(Z)\ge-\frac1{4Z}.
+\]
+The last bound uses $0<A<1$ and $A'\ge0$. Differentiating $u$ gives
+\[
+ u'-u/r=-2C\sqrt{\frac{2z}{\pi r}}\,\frac{y_\xi+Fy}{\rho}.
+\]
+With $b=\xi(Z)$ the exterior contribution to $D_m$ therefore gives
+\[
+ m\alpha'\ge\int_0^b (y_\xi+Fy)^2\,d\xi
+ -\frac34(\cos^2\alpha-\sin\alpha\cos\alpha).
+\]
+Integrating by parts, the integral is
+\[
+ \frac12\int_0^b \mathcal E\,d\xi-\int_0^b(1-\rho^4)y^2\,d\xi
+ +\left[\frac12yy_\xi+Fy^2\right]_0^b.
+\]
+The second integral is at most
+\[
+ \int_0^Z(1/A-A)\,dz=b-Z+\int_0^Z(1-A)\,dz\le b-Z+\frac14.
+\]
+Indeed by the expectation formula for $A$ and Tonelli's theorem,
+\[
+ \int_0^\infty(1-A)\,dz
+ =E\int_0^\infty\left(1-\frac z{\sqrt{z^2+T^2/4}}\right)dz
+ =\frac{ET}2=\frac14.
+\]
+The upper endpoint contributes at least $-\sqrt{P(R)}/4-1/(4Z)$. The lower endpoint combined with the signed term gives $(\cos^2\alpha+\sin\alpha\cos\alpha)/4\ge(1-\sqrt2)/8$. Use $b-Z\le\pi/8$ and continue through poles to conclude.
+\end{proof}
+
+For the same test with $R=25a_0$, assume $P(R)\le2$. Now $Z_1>35.663$, and we get
+\[
+ \alpha_2-\alpha_1\ge Z_2-Z_1-0.86\log(m_2/m_1)>0.796>\pi/4.
+\]
+Thus the same sign conclusion holds on a common branch, without knowing the coefficients of the higher terms individually.
+
+\section{Resolving the phase}
+
+Comparing isotopes to determine the number of bound states is an established method. Van Kempen, Kokkelmans, Heinzen and Verhaar \cite{vanKempen} combined data on $^{85}$Rb and $^{87}$Rb. Verhaar, van Kempen and Kokkelmans \cite{Verhaar} observed that changing the count by one changes the predicted phase of the second isotope by $\pi|1-r|$ modulo $\pi$, where $r$ is the square root of the mass ratio. Kitagawa and collaborators \cite{Kitagawa} used a common potential with $72$ bound states for $^{174}$Yb$_2$ to obtain scattering lengths for all $28$ isotope pairs of ytterbium. In the RbYb system Borkowski and collaborators \cite{Borkowski} used fits with $65$ and $67$ levels alongside the best fit with $66$ to estimate the systematic uncertainty.
+
+Lagno's proposal for francium \cite{Lagno} raises a quantitative question about this method. If both measured angles have errors, how small must the errors be to distinguish successive turns? We compute the exact threshold and the smallest worst case error on the third angle, including the effect of an unresolved turn.
+
+We use the indices $1,2,3$ for $^{211}{\rm Fr},{}^{221}{\rm Fr},{}^{223}{\rm Fr}$, respectively. We fix the masses tabulated by Sansonetti \cite{Sansonetti}, in atomic mass units, at
+\[
+ (m_1,m_2,m_3)/{\rm u}=(210.99553,221.01425,223.019731),
+ \qquad r=\sqrt{m_2/m_1},\quad s=\sqrt{m_3/m_1}.
+\]
+Write $w$ for the action $\Phi$ of the first isotope in the semiclassical model, or for $x=\beta_6^2/(2R^2)$ of that isotope in the hard-wall model. The same potential is used for all three isotopes. With $f(w)=w-\pi/8$ or $f(w)=\theta(w)$, respectively, the three angles are
+\[
+ y=f(w),\qquad h(y)=f(rw),\qquad p(y)=f(sw),\qquad
+ \alpha_j=\arctan(1-a_j/\bar a_j)\pmod\pi.
+\]
+Here $(\alpha_1,\alpha_2,\alpha_3)=(y,h(y),p(y))$ modulo $\pi$. We work on the illustrative interval $20\pi\leq w\leq30\pi$. This assumption limits the number of turns allowed by the model. It is not a measured constraint on francium.
+
+Put $L=f(20\pi)$ and $U=f(30\pi)$. We measure errors on $\mathbb R/\pi\mathbb Z$ by $\|v\|_\pi=\min_{k\in\mathbb Z}|v-k\pi|$. An observation of $y,h(y)$ has error at most $\varepsilon$ in each coordinate. A pair $z\leq y$ in $[L,U]$ can give the same observation precisely when
+\[
+ \|y-z\|_\pi\leq 2\varepsilon,\qquad
+ \|h(y)-h(z)\|_\pi\leq 2\varepsilon.
+\]
+Indeed, one can take the midpoints of the two shorter arcs. We call the nearest integer to $(y-z)/\pi$ the number of turns separating the two solutions. Throughout, $0\leq\varepsilon\leq 1/10$ in radians.
+
+\begin{thm}
+Set $d_k=\max(0,k\pi-2\varepsilon)$ and $D_k=k\pi+2\varepsilon$ for $k\geq0$. A separation of $k$ turns is possible if and only if
+\[
+ d_k\leq U-L,\qquad h(L+d_k)-h(L)\leq D_k.
+\]
+The first ambiguity with $k\geq1$ occurs at the unique solution of
+\[
+ h(L+\pi-2\varepsilon_*)-h(L)=\pi+2\varepsilon_*.
+\]
+The semiclassical threshold is $\pi(r-1)/(2(1+r))=0.01821658\ldots$. The hard-wall threshold lies between $0.018215778$ and $0.018215781$.
+\end{thm}
+
+\begin{proof}
+The maps $h,p,p\circ h^{-1}$ are increasing and convex, with slopes between $1$ and $r,s,s/r$, respectively. In the hard-wall case the slope at scale $\lambda$ is $\lambda A(w)/A(\lambda w)$, evaluated at the corresponding initial argument. In particular $h'>1.0234$ and $U-L<31.42$. The integers nearest to $(y-z)/\pi$ and $(h(y)-h(z))/\pi$ must coincide, since
+\[
+ (r-1)(U-L)+4\varepsilon<\pi.
+\]
+The two increments are thus in $[d_k,D_k]$. The second is at least the first. Its minimum for a first increment of at least $d_k$ is attained on $[L,L+d_k]$ by convexity. This proves both implications.
+
+The lower slope bound gives $1.0234(k\pi-2\varepsilon)\leq k\pi+2\varepsilon$, hence $k\leq5$. The excess $h(L+d_k)-h(L)-D_k$ increases strictly with $k\geq1$ while defined, and decreases strictly with $\varepsilon$. For $k=1$ it changes sign between $0$ and $1/10$. The affine formula follows at once. For the hard wall put $X=20\pi$ and solve
+\[
+ \theta(v)-\theta(X)+\theta(rv)-\theta(rX)=2\pi.
+\]
+The left side is increasing. Substituting $65.936943927$ and $65.936943930$ gives opposite signs after subtraction of $2\pi$, using
+\[
+ \left|\theta(t)-\left(t-\frac{3\pi}{8}-\frac{3}{32t}+\frac{99}{2048t^3}\right)\right|
+ \leq\frac{1}{5t^5}\qquad(t\geq50).
+\]
+The bracket for $\varepsilon_*=(\pi-\theta(v)+\theta(X))/2$ follows.
+\end{proof}
+
+The two measurements need not have the same accuracy. With separate error bounds $\varepsilon_1,\varepsilon_2$ in $[0,1/10]$, the first ambiguity is possible exactly when
+\[
+ h(L+\pi-2\varepsilon_1)-h(L)\le\pi+2\varepsilon_2.
+\]
+Indeed the left side is the smallest second increment for one turn. If it is below $\pi$, increase the first increment toward $\pi$ until the second equals $\pi$. The excess for more turns is again strictly increasing. In the affine model the condition reduces to
+\[
+ r\varepsilon_1+\varepsilon_2\ge\frac{\pi}{2}(r-1).
+\]
+Thus an improvement in the first measurement has slightly more weight than the same improvement in the second.
+
+The threshold concerns the recovery of the action. To measure the effect on the third isotope, let $E(\varepsilon)$ be the infimum, over all rules estimating $\alpha_3$ from the two observations, of the largest possible angular error. Even estimates which choose the wrong turn can be quite accurate if the phases of the third isotope are close.
+
+\begin{thm}
+For every possible $k$ let $y_k$ be the largest $y\in[L+d_k,U]$ satisfying $h(y)-h(y-d_k)\leq D_k$, and put $z_k=h^{-1}(h(y_k)-D_k)$. Then
+\[
+ E(\varepsilon)=\frac12\max_k\big(p(y_k)-p(z_k)-k\pi\big).
+\]
+In the semiclassical model, with $K=[\varepsilon/\varepsilon_*]$ denoting the integer part, this becomes
+\[
+ E(\varepsilon)=\frac{s}{r}\varepsilon+\frac{\pi}{2}\left(\frac{s}{r}-1\right)K.
+\]
+In both models $E(\varepsilon)\leq (s/r)\varepsilon$ below the first ambiguity.
+\end{thm}
+
+\begin{proof}
+For fixed $y$ the largest third increment occurs at the smallest allowed $z$, with $h(z)=\max(h(L),h(y)-D_k)$. The resulting increment increases with $y$ by convexity of $p\circ h^{-1}$. At $y_k$ the maximum defining $h(z)$ equals $h(y_k)-D_k$. Indeed, if $y_k<U$ the defining inequality is an equality, and otherwise $h(U)-h(L)>D_k$ since $k\leq5$. The maximizing increment is at least $D_k$, whereas any negative deviation from $k\pi$ has magnitude at most $2\varepsilon$. Moreover
+\[
+ |p(y)-p(z)-k\pi|\leq(s-1)(5\pi+2\varepsilon)+2\varepsilon<\pi/3.
+\]
+Thus these deviations give the actual circular distances.
+
+For fixed observations, the compatible third angles have diameter less than $\pi/3$. They lie on an arc of length equal to their diameter. Indeed, lift them within that distance of any one of them. A separation greater than the diameter in this lift would have to be at least $\pi$ minus the diameter, which is impossible. The midpoint gives the optimal estimate, and a pair attaining the diameter forces an error of at least half the diameter. Taking the maximum over observations proves the formula. In the affine case the possible indices are exactly $0,\ldots,K$ and the largest increment for index $k$ is $sD_k/r$. Below the threshold only $k=0$ occurs, so the slope bound for $p\circ h^{-1}$ suffices.
+\end{proof}
+
+The sign of the third scattering length can be lost at the first ambiguity. In the semiclassical model take
+\[
+ w_\pm=\frac{(23+7/8)\pi}{s}\ \pm\ \frac{\pi}{1+r}.
+\]
+The first two angular separations equal $2\varepsilon_*$ modulo $\pi$ in absolute value. The third angles straddle $\pi/4$ modulo $\pi$, giving normalized lengths $a_3/\bar a_3$ of approximately $0.04957$ and $-0.05216$, respectively in increasing order of $w$. For the hard wall, two choices compatible with the same observations at $\varepsilon=0.018217$ give the following values, rounded to five decimal places.
+\[
+ \begin{array}{c|rrr}
+ w&a_1/\bar a_1&a_2/\bar a_2&a_3/\bar a_3\\ \hline
+ 72.1681155&4.20000&0.54666&0.04957\\
+ 75.2732227&4.66377&0.50198&-0.05215
+ \end{array}
+\]
+Thus the same observations are compatible with a stable gas and with a long wave instability.
+
+The size of an error in the winding and its effect on the extrapolation are different quantities. In the affine model, just below the first threshold the worst possible error on the third angle is about $0.01830$ radians. At the threshold it becomes $0.02541$ radians. The jump of about $0.00711$ radians is small, but a zero of the length can lie between the two predictions.
+\begin{center}
+\begin{tikzpicture}[x=0.098cm,y=0.029cm]
+\foreach \y in {0,35,70,105,140}{
+ \draw[gray!25] (0,\y) -- (100,\y);
+ \node[left] at (0,\y) {\small $\y$};}
+\foreach \x in {0,20,40,60,80,100}{
+ \draw[gray!25] (\x,0) -- (\x,140);
+ \node[below] at (\x,0) {\small $\x$};}
+\draw[->] (0,0) -- (104,0);
+\draw[->] (0,0) -- (0,149);
+\node at (50,-26) {\small Error on each measured phase (mrad)};
+\node[rotate=90] at (-13,70) {\small Error on the third phase (mrad)};
+\draw[gray,dashed] (0,0) -- (100,100.453);
+\foreach \k in {0,1,2,3,4}{
+ \pgfmathsetmacro{\xa}{18.216584*\k}
+ \pgfmathsetmacro{\ya}{25.409647*\k}
+ \pgfmathsetmacro{\xb}{18.216584*(\k+1)}
+ \pgfmathsetmacro{\yb}{25.409647*\k+18.299046}
+ \draw[teal!85!black,very thick] (\xa,\ya) -- (\xb,\yb);
+ \draw[teal!85!black,fill=white] (\xb,\yb) circle[radius=1.8pt];
+ \fill[teal!85!black] (\xa,\ya) circle[radius=1.8pt];}
+\draw[teal!85!black,very thick] (91.082921,127.048235) -- (100,136.005679);
+\fill[teal!85!black] (91.082921,127.048235) circle[radius=1.8pt];
+\fill[teal!85!black] (100,136.005679) circle[radius=1.8pt];
+\node[teal!85!black,right] at (4,123) {\small Unknown winding};
+\node[right] at (62,43) {\small Known winding};
+\draw[gray,->] (77,50) -- (77,75);
+\draw[teal!85!black,->] (23,115) -- (42,60);
+\end{tikzpicture}
+\end{center}
+The solid segments give the exact minimax error in the semiclassical model. Filled endpoints are included. The dashed line gives the error if the winding has already been resolved. Each new admissible turn adds the same amount, since the phase increments of two successive lifts differ by a fixed angle at the third isotope.
+
+\section{A two-isotope test}
+
+We now start from intervals for the lengths themselves. We ask how the common uncertainty in the long-range interaction affects a prediction of sound. We keep the hard wall and the action interval $[20\pi,30\pi]$. We write $C_6$ numerically in units of $E_h a_0^6$, where $E_h$ is the Hartree energy and $a_0$ is the Bohr radius. We take the estimate $5256(89)$ of Derevianko and collaborators \cite{Derevianko} as the basis for the test interval $5167\leq C_6\leq5345$. This use of an estimated uncertainty as an interval is a modeling choice.
+
+The inputs in this test are synthetic. For example, with $C_6=5256$ and $a_1=400a_0$ exactly, the two actions near $69.0508771$ and $75.3339492$ give
+\[
+ (a_2,a_3)/a_0\simeq(61.9645,16.7867),\qquad
+ (a_2,a_3)/a_0\simeq(43.2526,-19.8495).
+\]
+Thus even an exact first length leaves the sign of the third undetermined. A much less precise second observation can select between the two possibilities.
+
+For the first action $x$, the poles on either side of the three masses are
+\[
+ m_{\pm}=m_1\left(\frac{\theta^{-1}((22\pm1/2)\pi)}{x}\right)^2,\quad
+ m_-\simeq209.001\,{\rm u},\quad m_+\simeq228.545\,{\rm u}.
+\]
+This verifies the choice $(209.01,228.54)$ in the mass comparison. The actual ratio of slopes is $0.63425\ldots$. Using just the first two lengths and the pole-free interval, the comparison gives $-167<a_3/a_0<53$, leaving both signs possible in the bound. The hard wall gives much more information. In general, since the phase grows like $\sqrt m$ and consecutive poles are $\pi$ apart in phase, the mass spacing for either explicit well at large action $w$ is asymptotic to $2\pi m/w$.
+
+\begin{thm}
+Suppose $396\leq a_1/a_0\leq404$ and $61\leq a_2/a_0\leq63$. For the indicated range of $C_6$, the possible values of $a_3/a_0$ form a closed interval with endpoints in
+\[
+ [15.793927,15.793928],\qquad [17.736562,17.736563].
+\]
+At density $n=10^{20}\,{\rm m}^{-3}$ the corresponding endpoints for the dilute gas speed $c_3=\hbar\sqrt{4\pi n a_3}/m_3$, in $\mathrm{mm/s}$, belong to
+\[
+ [0.29183296,0.29183297],\qquad[0.30926017,0.30926018].
+\]
+Both extrema occur at corners of the rectangle in $(a_1,C_6)$.
+\end{thm}
+
+\begin{proof}
+For $j=1,2$ let $I_j$ be the specified interval of lengths, $t_1=1$, $t_2=r$. At fixed $C_6$ the allowed actions for isotope $j$ are obtained by taking the intervals
+\[
+ \frac{1}{t_j}\theta^{-1}\big(k\pi+\arctan(1-I_j/\bar a_j)\big)
+\]
+and intersecting their union with $[20\pi,30\pi]$. The inverse acts on both endpoints. For an outer bound we can let each $\bar a_j$ vary independently over its entire range. The phase bounds restrict the search to $18\leq k\leq33$. The only intersecting pair has both integers equal to $22$, and gives
+\[
+ 69.04513\leq x\leq69.05675,\qquad
+ 15.65\leq a_3/a_0\leq17.90.
+\]
+For the exact extrema we keep the common $C_6$. The entire rectangle in $(a_1,C_6)$ on this branch satisfies the second observation. This follows by subdividing $[5167,5345]$ into $32$ equal intervals, evaluating the first inverse on each rectangle and substituting the resulting $x$ interval into $\bar a_2(1-\tan\theta(rx))$. Each image lies inside $[61,63]a_0$.
+
+Write $b=(C_6/5256)^{1/4}$, so that all three mean lengths are proportional to $b$. Put $B_j=a_j/\bar a_j$. At fixed $b$, increasing $a_1$ decreases $x$ and increases $a_3$ on our branch. Holding $a_1$ fixed instead gives
+\[
+ \frac{1}{\bar a_3}\frac{\partial a_3}{\partial\log b}
+ =B_3-\big(1+(1-B_3)^2\big)p'(y)\frac{B_1}{1+(1-B_1)^2}.
+\]
+This is negative since $3.89<B_1<4.01$, $0<B_3<0.18$ and $p'(y)>1$. Hence the two corners and their values, with lengths in Bohr radii, are
+\[
+ \begin{array}{rr|cc}
+ a_1/a_0&C_6&a_2/a_0&a_3/a_0\\ \hline
+ 396&5345&[61.508450,61.508451]&[15.793927,15.793928]\\
+ 404&5167&[62.392436,62.392437]&[17.736562,17.736563].
+ \end{array}
+\]
+Continuity gives all intermediate values. The velocity is increasing in $a_3$.
+\end{proof}
+
+The assumption of a common hard wall is substantial. In particular, different hyperfine channels need not have the same short-range behavior. We can test the sensitivity of the sign conclusion by allowing an independent error in each phase, without assigning a physical size to this error.
+
+\begin{prop}
+In the two-isotope test replace $\theta(t_jx)$ by $\theta(t_jx)+\eta_j$, where $t_3=s$ and $|\eta_j|\leq\delta$ for all three isotopes. The sign of $a_3$ is positive for $\delta=0.03202295$ radians. A negative value is possible for $\delta=0.03202296$ radians.
+\end{prop}
+
+\begin{proof}
+At the lower tolerance enlarge both observed angular intervals by $[-\delta,\delta]$ before applying $\theta^{-1}$. For each nonempty intersection of the resulting intervals with the action range, the interval $\theta(sx)+[-\delta,\delta]$ lies in a translate of $(-\pi/2,\pi/4)$ by an integer multiple of $\pi$. The same lift bounds $18,\ldots,33$ suffice. At the upper tolerance take $C_6=5345$, $x=72.161682295$ and choose
+\[
+ \eta_j=23\pi+\arctan(1-a_j/\bar a_j)-\theta(t_jx),
+ \qquad (a_1,a_2)=(404,61)a_0.
+\]
+Both errors have magnitude less than $\delta$, while $\pi/4<\theta(sx)+\delta-23\pi<\pi/2$. Taking $\eta_3=\delta$ gives the assertion.
+\end{proof}
+
+For reproducibility, the arithmetic checks in \texttt{phase.py} use integer endpoints on the grid $10^{-27}\mathbb Z$ with outward rounding. We fix the numerical conversions
+\[
+ \begin{aligned}
+ {\rm u}/m_e&=1822.888486209,& {\rm u}&=1.66053906660\cdot10^{-27}\,{\rm kg},\\
+ a_0&=5.29177210903\cdot10^{-11}\,{\rm m},&
+ 2\pi\hbar&=6.62607015\cdot10^{-34}\,{\rm J}\,{\rm s}.
+ \end{aligned}
+\]
+For the mean length the script uses $\bar a_j/a_0=(m_j C_6/m_e)^{1/4}\operatorname{AGM}(1,1/\sqrt{2})/\sqrt{\pi}$, with the geometric and arithmetic iterates bounding the arithmetic-geometric mean. The inverse phase is enclosed by starting at $[50,110]$ and intersecting six times with the interval obtained by solving the phase expansion for its leading term. The trigonometric evaluations use Taylor remainders after reduction of the argument. These bounds certify the numerical statements within the model. The supplementary program \texttt{benchmarks.py} checks the special function identities, the tail estimates, the matrix of divided differences and the product distribution by floating point calculations. The phase tolerance is a requirement on an interaction model, and its validity for real francium remains open.
+
+\section{Choosing an isotope}
+
+Suppose the first task is simply to find an isotope with a moderate positive scattering length. A length close to zero would give a very slow wave, while an enormous length may invalidate the dilute gas assumption. The angular geometry is especially convenient for imposing both a lower and an upper bound.
+
+Write $X=1-\tan\alpha$ on the circle $\mathbb R/\pi\mathbb Z$. The window $l\le X\le u$, with $0<l<u$, corresponds to a closed arc of length
+\[
+ b(l,u)=\arctan(1-l)-\arctan(1-u).
+\]
+Its complement contains the pole, which we exclude from a finite window.
+
+\begin{prop}
+Given $N$ angles on this circle, some angle lies in the window after every common rotation if and only if the largest circular gap is at most $b(l,u)$. If, after rotation, each angle can be perturbed independently by at most $\delta$, the corresponding condition is
+\[
+ \max_j d_j+2\delta\le b(l,u),
+\]
+where $d_j$ are the successive circular gaps including the return to the first point.
+\end{prop}
+\begin{proof}
+A rotation can miss the closed window precisely when some gap is longer than the window. To protect against the independent perturbations we must have a point at distance at least $\delta$ from both ends inside the window. Otherwise every point can simultaneously be put outside. This reduces the length by $2\delta$, giving the criterion.
+\end{proof}
+
+For the masses of $^{211}$Fr and $^{221}$Fr the two angles turn out to be well separated over a whole range of actions. In particular we need no prior knowledge of their common position on the circle.
+
+\begin{thm}
+Use the masses $m_1,m_2$ of the two-isotope test. Suppose the first action is between $55$ and $80$, meaning $\Phi_1$ for the semiclassical rule or the smooth $10$-$6$ well, and $\beta_{6,1}^2/(2R^2)$ for the hard wall. In each of the three models at least one of the two isotopes satisfies
+\[
+ \frac14\le\frac{a_j}{\bar a_j}\le4,\qquad
+ \frac12\le\frac{c_j}{\bar c_j}\le2.
+\]
+The assertion survives an arbitrary common angular offset and two further independent angular errors of at most $0.007$ radians in the tangent factors.
+\end{thm}
+\begin{proof}
+For the two affine phases the separation is $(r-1)\Phi_1$, $r=\sqrt{m_2/m_1}$. In the hard wall case the derivative of the phase is between $1$ and $(1-3/(32\cdot55^2))^{-1}$ throughout the relevant interval. Hence the forward separation in all cases belongs to $(1.2906,1.8774)$. Both gaps are smaller than $1.8774$. Now
+\[
+ b(1/4,3.999)>1.8924>1.8774+0.014.
+\]
+This slightly smaller window accommodates the exact correction $1<R<1.000032$ for the smooth well since $3.999\cdot1.000032<4$. The speed comparison follows by taking square roots.
+\end{proof}
+
+For an illustration we use $\Phi_1=74.1662$ from the triplet model of \"Ozt\"urk and \"Oz\c celik \cite{Ozturk}, and scale the phase by the tabulated masses. We do not fit measured lengths. The angle in the picture is $2\alpha$, so one turn corresponds to a period of the tangent. The short arc on the left of the top point corresponds to $a<0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[teal!85!black,line width=2.4pt] (180:1.75) arc (180:450:1.75);
+\draw[orange!90!black,line width=2.4pt] (90:1.75) arc (90:180:1.75);
+\draw (90:1.6) -- (90:1.92) node[above] {\small Zero};
+\draw (180:1.6) -- (180:1.92) node[left] {\small Pole};
+\foreach \x/\n in {173.82/211,13.26/221,52.63/223}{
+\draw[gray] (0,0) -- (\x:1.75);
+\fill[black] (\x:1.75) circle (2.3pt);
+\node[fill=white,inner sep=0.8pt] at (\x:1.14) {\small $\n$};}
+\node[teal!80!black] at (0,-1.03) {$a>0$};
+\node[orange!85!black] at (125:1.15) {$a<0$};
+\node[anchor=west] at (2.55,0) {$\begin{array}{c|r|c}
+\text{Isotope}&a/\bar a &\text{Uniform gas}\\ \hline
+{}^{211}{\rm Fr}&-17.526&\text{unstable}\\
+{}^{221}{\rm Fr}&0.884&c/\bar c\simeq0.940\\
+{}^{223}{\rm Fr}&0.505&c/\bar c\simeq0.711
+\end{array}$};
+\end{tikzpicture}
+\end{center}
+
+For a uniform phase the probability of a positive length is $3/4$, as in Gribakin and Flambaum \cite{Gribakin}. Bohn and Wang \cite{Bohn} discuss the corresponding Cauchy law for one channel and point out the dependence between isotopes due to mass scaling. We keep this dependence by using a single random variable.
+
+We distinguish two kinds of uncertainty. If a single action is unknown, all the angles depend on it with different slopes. If the relative phases are better known than their common offset, we can freeze the differences and give the common rotation a uniform distribution. The latter is a probability model for uncertainty in the short distance physics. It is not a prescription for sampling a gas in time.
+
+For example, let the first action be $\Phi_0+t$ with $t$ uniform on $[-\pi/2,\pi/2]$. Freezing the differences at $\Phi_0$ in the affine model changes angle $j$ by at most $\delta_j=|\sqrt{m_j/m_1}-1|\pi/2$. For any fixed window a change of membership requires the frozen angle to lie within $\delta_j$ of an endpoint. By the union bound the probability of any change among the $N$ window indicators is at most
+\[
+ \min\left(1,\frac4\pi\sum_{j=1}^N\delta_j\right).
+\]
+This gives a direct comparison for threshold events. Unbounded moments near a pole require separate treatment.
+
+In the uniform rotation model put $p_j=\pi/2-\alpha_j$ for the initial angles. Then $1-\tan(t+\alpha_j)=1+\cot(t-p_j)$. One can optimize the chance of obtaining at least one high speed even when the reference speeds differ.
+
+\begin{thm}
+Fix $N\ge2$ and $w_j>0$. Put $M=\max_j w_j\sqrt{(1+\cot(t-p_j))_+}$ and let $t$ be uniform modulo $\pi$. For every $v\ge0$,
+\[
+ P(M>v)\le\min\left(1,\frac1\pi\sum_j b_j(v)\right),
+ \qquad b_j(v)=\operatorname{arccot}\big((v/w_j)^2-1\big),
+\]
+where the inverse cotangent takes values in $(0,\pi)$. One configuration attains equality simultaneously for every $v$. Place the gap following $p_j$ equal to $b_j(v_*)$, where $\sum_j b_j(v_*)=\pi$.
+\end{thm}
+\begin{proof}
+The individual event is the arc $(p_j,p_j+b_j(v))$. Their union has at most the indicated length. The sum of lengths decreases strictly from $3N\pi/4$ to zero. At its unique crossing of $\pi$ the prescribed arcs partition the circle up to endpoints. For smaller $v$ they cover the circle and for larger $v$ they are disjoint.
+\end{proof}
+
+Taking $w_j=\bar c_j$ accounts for the dependence on mass at fixed density. With equal weights the optimum is regular spacing. Actual isotope masses need not supply these spacings, and very large formal speeds need not lie inside the dilute regime.
+\section{Products of scattering lengths}
+
+Consider $N$ normalized scattering lengths depending on the same random phase,
+\[
+ X_j=1+\cot(t-p_j),\qquad j=1,\ldots,N,
+\]
+where $t$ is uniform modulo $\pi$ and the $p_j$ are fixed. Each $X_j$ has the law of $1+C$, with $C$ a standard Cauchy variable. Every convex combination of the $X_j$ has this same law by the shifted tangent identity of Pitman and Williams \cite{Pitman} and Williams \cite{Williams}, in the form given by Pillai and Meng \cite{Pillai}, Lemma 3.1. For the general preservation problem see Letac \cite{Letac}, and for the complex parameter of a Cauchy law see McCullagh \cite{McCullagh}.
+
+For products the relative positions of the poles matter. The relevant statistic turns out to be the number of attractive channels.
+
+Put $Y=\prod_{j=1}^N X_j$ and let $K$ count the negative factors. Geometrically, $K$ counts the arcs
+\[
+ (p_j-\pi/4,p_j)\pmod\pi
+\]
+containing $t$, with multiplicities. In particular $E(K)=N/4$. We disregard endpoints throughout, and include point masses among the Cauchy laws by allowing a zero scale.
+
+\begin{thm}
+The product $Y$ has a Cauchy law if and only if $[N/4]\leq K\leq\lceil N/4\rceil$ almost surely. In this case, writing $Z=(1-i)^N$, we have
+\[
+ Y\ \stackrel{\rm law}{=}\ Re\, Z+|Im\, Z|C.
+\]
+In particular, for $N=4m$ the only possible Cauchy law is the constant $(-4)^m$.
+\end{thm}
+
+\begin{proof}
+With $z=e^{2it}$, the factors are the boundary values of the rational functions
+\[
+ X_j(z)=1-i\,\frac{1+ze^{-2ip_j}}{1-ze^{-2ip_j}}.
+\]
+They map the open unit disk into the lower half-plane and have value $1-i$ at the origin. Their product has value $Z$ there. All its zeros and poles lie on the circle. At each point of the circle the net drop of $K$, as $t$ increases, is the number of poles minus the number of zeros before cancellation.
+
+A residual pole of order $r>1$ precludes a Cauchy law, since its contribution to $P(|Y|>x)$ is of order $x^{-1/r}$. It also precludes the stated condition on $K$. With no residual poles the product and $K$ are both constant. In the remaining case partial fractions give
+\[
+ Y=a+\sum_{\nu=1}^h b_\nu\cot(t-q_\nu),
+ \qquad a-i\sum_{\nu=1}^h b_\nu=Z,
+\]
+with distinct residual poles $q_\nu$ and real nonzero coefficients $b_\nu$. Indeed, subtracting the indicated principal parts leaves a rational function without poles, including at infinity.
+
+If the $b_\nu$ have one sign, the convex combination law gives the claimed distribution. Conversely suppose $Y$ has the law of $A+BC$, with $B>0$. For signed sums with total weight $1$ and standard Cauchy output, Liu \cite{Liu}, Lemma 3.4, uses the two-sided tail to force a common sign. Here the scale is unknown. Comparing the right tails and the symmetrically truncated means gives
+\[
+ B=\sum_{\nu=1}^h |b_\nu|,\qquad
+ A=\lim_{M\to\infty}E\big(Y\,1_{\{|Y|<M\}}\big)=a.
+\]
+For the second equality, the cut removes lengths $|b_\nu|/M+O(M^{-2})$ on the two sides of each pole. Thus the integral has the same limit as the symmetric principal value, which vanishes for each cotangent. The same truncation applied to $A+BC$ gives $A$ directly.
+
+The logarithmic integral of a Cauchy variable is $E(\log|A+BC|)=\log|A-iB|$. To see this, write $A+B\cot t$ as a constant times a shifted sine divided by $\sin t$, and use translation invariance. Applying this identity to the product and to its factors gives
+\[
+ \log|a-iB|=E(\log|Y|)=N\log\sqrt{2}=\log|Z|.
+\]
+Consequently $\sum_\nu |b_\nu|=|\sum_\nu b_\nu|$, forcing a common sign.
+
+Finally, the sign of $b_\nu$ is $(-1)^K$ immediately after the corresponding drop. Each drop has size one, and between drops $K$ can only increase. Thus successive values just after the drops can decrease by at most one. If they have the same parity they cannot decrease at all, so by periodicity they are equal. This confines $K$ to two consecutive integers, determined by its mean. Conversely, if $K$ is so confined, every drop ends at the lower integer and all coefficients have the same sign.
+\end{proof}
+
+The criterion applies in particular to equally spaced poles, for which every arc of length $\pi/4$ contains one of the two allowed numbers of poles, apart from endpoints. When $4$ divides $N$, constancy of $K$ means exactly that the multiset of poles is invariant under translation by $\pi/4$. There is also a way to recognize the criterion using the magnitudes alone.
+
+\begin{prop}
+For all configurations we have
+\[
+ \operatorname{Var}(\log|Y|)=\pi^2\operatorname{Var}(K)
+ \ \geq\ \pi^2 r(1-r),\qquad r=N/4-[N/4].
+\]
+Equality in the inequality holds precisely for the Cauchy products.
+\end{prop}
+
+\begin{proof}
+Take the analytic logarithms of the $X_j(z)$ with arguments in $(-\pi,0)$ and denote their sum by $L(z)$. Its boundary values are $\log|Y|-i\pi K$. The mean value formula for $L$ and $L^2$ gives
+\[
+ E\big((L-L(0))^2\big)=0,\qquad L(0)=N\log\sqrt{2}-i\pi N/4.
+\]
+Passage to the boundary is legitimate since each logarithm has at worst logarithmic singularities. More explicitly, the nonconstant Taylor coefficients of each logarithm are $O(1/k)$ at degree $k$, giving radial convergence in $L^2$. Taking real parts gives the variance identity. For $m=[N/4]$ the inequality follows by averaging $(K-m)(K-m-1)\geq0$, with equality exactly for the stated values of $K$.
+\end{proof}
+
+\section{Products of sound speeds}
+
+Let $S_j=\sqrt{(X_j)_+}$, where $X_j=1+\cot(t-p_j)$ and $t$ is uniform modulo $\pi$. The value zero records the absence of a positive speed in this model. Thus $U=\prod_{j=1}^N S_j$ is positive only if all channels are repulsive. A product of signed scattering lengths can be positive also when two or more channels are attractive, so the positive part must be taken separately in each factor.
+
+To compare the possible laws, let $C$ be standard Cauchy, put $Z=(1-i)^N$, and introduce the two variables
+\[
+ U_-=
+ \begin{cases}
+ \sqrt{(Re\, Z+|Im\, Z|C)_+},&N<4,\\
+ 0,&N\geq4,
+ \end{cases}
+ \qquad U_+=\big((1+C)_+\big)^{N/2}.
+\]
+The following bounds hold even for the probability of falling in a prescribed narrow band of positive values.
+
+\begin{thm}
+For every Borel set $A\subset(0,\infty)$ we have
+\[
+ P(U_-\in A)\ \leq\ P(U\in A)\ \leq\ P(U_+\in A).
+\]
+Equally spaced poles attain the lower bound and coincident poles attain the upper bound. For either bound, equality on a single Borel set of positive Lebesgue measure implies equality for every Borel set in $(0,\infty)$.
+\end{thm}
+
+\begin{proof}
+Write $L$ for the sum of the analytic logarithms of $1-i(1+ze^{-2ip_j})/(1-ze^{-2ip_j})$ on the disk, each with argument in $(-\pi,0)$. At the center and on the boundary we have respectively
+\[
+ L(0)=N\log\sqrt{2}-i\pi N/4,\qquad
+ L(e^{2it})=\log\left|\prod_j X_j\right|-i\pi K,
+\]
+where $K$ counts the negative factors. We first take $A$ to be an open interval in $(0,\infty)$.
+
+For an integer $m\geq1$ let $h_m$ be the bounded harmonic function on the strip $-m\pi<Im\, w<0$ with boundary values $1_A(e^{x/2})$ on the upper edge $w=x$ and zero on the lower edge. The map $w\mapsto e^{w/m}$ takes this strip to the lower half-plane. Its Poisson integral gives, with $v=e^{w/m}$,
+\[
+ h_m(w)=P\left(\big((Re\,v+|Im\,v|C)_+\big)^{m/2}\in A\right).
+\]
+For $m=N$, the function $h_N(L(z))$ is harmonic. On the boundary where $K=0$ it equals $1_A(U)$, and elsewhere it is $\geq0$. The interval endpoints cause no difficulty since $U$ is strictly decreasing on each open arc where all factors are positive. Averaging gives the upper bound from $h_N(L(0))$. For coincident poles $K$ is either $0$ or $N$, giving equality.
+
+For the lower bound we need only consider $N<4$. Extend $h_1$ by zero below the line $Im\, w=-\pi$, including the line itself. The extension is subharmonic. Indeed it is continuous across that line, vanishes there and is $\geq0$ on either side, so the local submean inequality holds there as well. The composition with $L$ is now subharmonic with boundary values exactly $1_A(U)$. Its value at the center is $P(U_-\in A)$, proving the lower bound by radial averaging and bounded convergence.
+
+If the negative arcs are disjoint up to endpoints, then $K\leq1$ almost everywhere. The Poisson formula for $Im\,L$ puts $L$ inside the first strip when $N<4$, giving equality by harmonicity. Equally spaced poles have this property for $N<4$, and for $N\geq4$ their negative arcs cover the circle up to endpoints. The inequalities extend from intervals to open sets by disjoint unions and then to Borel sets by outer regularity.
+
+For the equality assertion let $F$ be the Poisson integral on the disk of $1_A(U)$. The same comparisons apply at any interior point $z$, with harmonic measure at $z$ in place of uniform measure. Thus $F\leq h_N\circ L$ and, for $N<4$, $h_1\circ L\leq F$ with the extension just defined. Suppose $A$ has positive Lebesgue measure. If the poles do not all coincide there is an open arc with $0<K<N$. On this arc $F$ tends to zero, whereas $h_N\circ L$ has a strictly positive limit away from the finitely many singularities. The maximum principle makes the upper inequality strict throughout the disk.
+
+On every component where $K=0$, the product $U$ decreases smoothly from infinity to zero, with strictly negative derivative. Thus if such an arc exists, $F>0$ throughout the disk. For $N\ge4$ this settles strictness at the lower end. For $N<4$ such an arc always exists. If two negative arcs overlap in their interiors then $Im\,L<-\pi$ somewhere in the disk. There $h_1\circ L=0<F$, so the strong maximum principle applied to the subharmonic function $h_1\circ L-F$ gives strict inequality everywhere. This proves the assertion.
+\end{proof}
+
+The probability of a positive product is the fraction of the circle left uncovered by the negative arcs. Thus the bounds also describe all cases of equality for the full law. The lower law is attained precisely when these arcs have disjoint interiors for $N<4$, or cover the circle up to endpoints for $N\geq4$. The upper law requires all the arcs to coincide. For instance, for $N<4$ the excess probability on the positive axis over the lower law is
+\[
+ P(K=0)-(1-N/4)=E\big((K-1)_+\big).
+\]
+Since the difference of the two laws restricts to a positive measure on $(0,\infty)$, this is also their total variation distance, defined as the supremum of probability differences over events.
+
+For two isotopes the correction to the lower law can be computed exactly.
+
+\begin{cor}
+Let $d\in[0,\pi/2]$ be the circular distance between two poles modulo $\pi$, and set $R_j=\sqrt{(-X_j)_+}$. For $s>0$ we have
+\[
+ P(S_1S_2>s)=\frac{1}{\pi}\arctan\frac{2}{s^2}+P(R_1R_2>s).
+\]
+For $d\geq\pi/4$ the last term vanishes and $E(S_1S_2)=1$. For $0<d<\pi/4$ the mean increases strictly as $d$ decreases, with
+\[
+ E(S_1S_2)=\frac{1}{\pi}\left(\log\frac{1}{d}+\frac{3\pi}{4}+\log(2\sqrt{2})\right)+o(1)
+ \qquad(d\to0).
+\]
+At coincidence the mean is infinite.
+\end{cor}
+
+\begin{proof}
+On the lower half-plane take the difference of the harmonic measures of $(s,\infty)$ and $(-\infty,-s)$. This bounded harmonic function vanishes on the imaginary axis. Compose it with $e^{L/2}$ for $N=2$. On the boundary $e^{L/2}$ equals $S_1S_2$ when $K=0$, lies on the imaginary axis when $K=1$, and equals $-R_1R_2$ when $K=2$. The three contributions are therefore $1_{\{S_1S_2>s\}}$, zero and $-1_{\{R_1R_2>s\}}$. The value at the center is
+\[
+ P(1+C>s)-P(1+C<-s)=\frac{1}{\pi}\arctan\frac{2}{s^2}.
+\]
+This proves the formula. Its first term integrates to one on $s>0$, by integration by parts and the elementary integral of $4s^2/(\pi(s^4+4))$.
+
+The two negative arcs overlap for $d<\pi/4$. On their intersection the squared product is $(\cot u-1)(\cot(u+d)-1)$ for $0<u<\pi/4-d$. With $x=2u+d$ this decreasing function becomes
+\[
+ 2\,\frac{\cos d-\sin x}{\cos d-\cos x}.
+\]
+Solving for its crossing of $s^2$ gives, for $d<\pi/4$,
+\[
+ P(R_1R_2>s)=\frac{1}{2\pi}\left(
+ \arctan\frac{s^2}{2}+\arcsin\frac{(2-s^2)\cos d}{\sqrt{4+s^4}}-d\right).
+\]
+For the mean it is simpler to keep the original variable, giving
+\[
+ E(R_1R_2)=\frac{1}{\pi}\int_0^{\pi/4-d}
+ \sqrt{(\cot u-1)(\cot(u+d)-1)}\,du.
+\]
+Both the interval and the integrand increase as $d$ decreases. To compute the constant in the divergence, put $b=3\pi/4$ and integrate instead over the common positive arc $d<t<b$. From its integrand $\sqrt{(1+\cot t)(1+\cot(t-d))}$ subtract $1/\sqrt{t(t-d)}$. The integral of the difference tends to
+\[
+ \int_0^b(1+\cot t-1/t)\,dt=b+\log(\sin b/b).
+\]
+Indeed near zero the difference is bounded in absolute value by a constant times $\sqrt{t/(t-d)}$, whose integral from $d$ to $\varepsilon$ is $O(\varepsilon)$ uniformly in $d<\varepsilon$. The subtracted integral is $2\log((\sqrt b+\sqrt{b-d})/\sqrt d)$. Adding the two terms and dividing by $\pi$ gives the expansion. Finally $S_1^2$ has infinite mean by the Cauchy tail.
+\end{proof}
+
+For $(211,221)$, $(211,223)$ and $(221,223)$ the respective distances in our example are $1.401$, $1.058$ and $0.344$ radians. Only the last pair has overlapping attractive arcs. The first two give identical normalized product laws under a common uniform rotation.
+
+\section{Local changes of the potential}
+
+The reconstruction in a model with one unknown parameter is quite precise. Is an exact fit of the first two lengths enough to justify the sign of a third one if the potential itself is allowed to vary? There is a local obstruction which persists even if several vibrational energies are supplied along with the lengths.
+
+We start at $V_0=D/r^{10}-C_6/r^6$, keeping the entire potential fixed except on a small open interval $I$ with compact closure in the region $V_0<0$. Put $W_0=V_0/\hbar^2$. The perturbations of $W_0$ will be real and smooth with compact support in $I$. At a pole use the local coordinate $1/a$ instead of $a$. Thus the space of scattering data at a mass is a real projective line.
+
+\begin{thm}
+Fix distinct positive masses $m_1,\ldots,m_N$. Besides their scattering lengths, select any finite list of distinct pairs $(m,E)$ with $m$ among these masses and $E<0$ a radial bound state energy at mass $m$. The map from the perturbation to
+\[
+ \left(\ (a(m_j))_{j=1}^N,\ H,\ \text{the selected energies}\ \right)
+\]
+has surjective differential at zero, in the stated local coordinates. All these quantities can be varied independently in a neighborhood, with perturbations supported in $I$. One can keep the potential strictly decreasing and then strictly increasing about a single minimum.
+\end{thm}
+
+We give the proof in detail. It is important here to allow coincidences between the decay rates of bound states from different isotopes.
+
+\begin{lem}
+Up to nonzero constant factors, the differentials of the listed quantities, applied to a perturbation $f$, are integration of $f$ against
+\[
+ u_{m_j}^2,\qquad (-W_0)^{-1/2},\qquad v_{m,E}^2,
+\]
+respectively. Here $u$ is a regular solution at zero energy and $v$ a radial bound state in the half-line normalization.
+\end{lem}
+\begin{proof}
+The Wronskian of $u$ and its first variation $\dot u$ satisfies
+\[
+ (u\dot u'-u'\dot u)'=m f u^2.
+\]
+At the inner endpoint the Wronskian vanishes. At infinity it equals $B\dot A-A\dot B$ in terms of the coefficients $Ar+B$. This gives the derivative of $a$ after division by $A^2$ or of $1/a$ after division by $-B^2$. The variation of $H$ is immediate since $I$ lies strictly inside the well. Finally negative radial eigenvalues are simple by the Wronskian and isolated below the continuum. For bounded perturbations simple isolated eigenvalues depend analytically on the coefficients of a finite linear combination of perturbations \cite{Kato}. Differentiating the normalized eigenvalue equation gives $\dot E=\hbar^2\int f v^2$.
+\end{proof}
+
+All these functions are real analytic in the attractive region of the unperturbed well. Thus a linear relation on $I$ continues to infinity. The next argument separates the different terms by their rates of growth or decay.
+
+\begin{lem}
+The kernels of the differentials in the preceding lemma are linearly independent on every such $I$.
+\end{lem}
+\begin{proof}
+Write $C=C_6/\hbar^2$ and $D_0=D/\hbar^2$. At infinity the action kernel is asymptotic to $r^3/\sqrt C$, whereas the squared solutions are at most $O(r^2)$. Hence its coefficient vanishes.
+
+For the zero energy solutions there are two series
+\[
+ F_{e,m}(r)=r^e\sum_{k\ge0} b_k(e,m) r^{-4k},
+ \qquad e=0,1,\qquad b_0=1.
+\]
+Substitution gives, with $b_{-1}=0$ and $k\ge1$,
+\[
+ (e-4k)(e-4k-1)b_k=m(-C b_{k-1}+D_0 b_{k-2}).
+\]
+The series converge for large $r$ by the recurrence. The degree of $b_k$ in $m$ is $k$ with leading coefficient of sign $(-1)^k$. Therefore the coefficient of $r^{2e-4k}$ in $F_{e,m}^2$ is a polynomial of degree exactly $k$, since the leading products all have the same sign.
+
+Write $u_m=A_m F_{1,m}+B_m F_{0,m}$. In its square the three series have disjoint powers modulo $4$. In any relation with coefficients $c_j$ on $u_{m_j}^2$, the powers $2-4k$ force
+\[
+ \sum_j c_j A_{m_j}^2 Q_k(m_j)=0,\qquad k\ge0,
+\]
+for polynomials $Q_k$ of degree $k$. The negative energy terms are exponentially small. The first $N$ equations form a Vandermonde system after a triangular change of basis. Thus $c_j A_{m_j}^2=0$. The powers $-4k$ give $c_j B_{m_j}^2=0$ in the same way, disposing also of the poles.
+
+For a negative energy put $\kappa=\sqrt{-mE}/\hbar$ and normalize $v=e^{-\kappa r}h(r)$ with $h(\infty)=1$. This normalization is possible by the decaying solution of
+\[
+ h''-2\kappa h'=mW_0h,\qquad
+ h(r)=1+\frac{m}{2\kappa}\int_r^\infty
+ (1-e^{-2\kappa(t-r)})W_0(t)h(t)\,dt .
+\]
+Indeed the integral is a contraction on bounded functions sufficiently far out, and the second independent solution grows exponentially. The expansion $h\sim\sum_{k\ge0}b_k r^{-k}$ is given by $b_0=1$, $b_j=0$ for $j<0$ and
+\[
+ 2\kappa k b_k=-k(k-1)b_{k-1}+m(-C b_{k-5}+D_0 b_{k-9}).
+\]
+Truncation after $k=M$ leaves a differential residual $O(r^{-M-2})$. The same integral equation for the error, with this residual as forcing, gives $O(r^{-M-1})$. Thus coefficient comparison is valid to every finite order.
+
+At fixed $\kappa$ the degree in $m$ is at most $[k/5]$. The coefficient of $m^j$ first occurs at $k=5j$, and there it equals $(-C/(10\kappa))^j/j!$ by the recurrence. In $h^2$ the corresponding coefficient is $(-C/(5\kappa))^j/j!$. Multiply the remaining relation by $e^{2\kappa r}$ for the smallest decay rate. At this rate the masses are distinct since the pairs $(m,E)$ are distinct. The coefficients of $r^{-5j}$ give another Vandermonde system, eliminating the entire group. Repeat for the finitely many larger rates.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Independence of the kernels implies surjectivity on smooth test functions, since any annihilator would give a relation on $I$. Choose as many test functions as there are scalar coordinates so that the resulting square derivative is invertible. The ordinary inverse function theorem applies to their coefficients. The interval can first be shrunk to one on which $V_0'$ has strict sign bounded away from zero. Small perturbations there preserve this sign, leaving the minimum itself unchanged.
+\end{proof}
+
+There is a concrete example close to the action scale of interest. Choose $D$ so that $\Phi_3/\pi=24+3/8$ for $^{223}$Fr. The exact smooth formula gives
+\[
+ a_3=0,\qquad
+ \Phi_1\simeq74.4834,\qquad
+ a_1/\bar a_1\simeq4.710,\qquad a_2/\bar a_2\simeq0.529 .
+\]
+Keep the first two lengths and the action fixed. We can also fix any selected negative radial energies of the two calibrating isotopes. There are arbitrarily close potentials giving opposite signs of the third length, with all these data identical. In particular this ambiguity can occur with both calibrating gases on the repulsive side. At a length bounded away from zero a sufficiently small perturbation of course preserves its sign.
+
+How much freedom remains after the two lengths have been fixed? We measure the perturbation relative to the original potential, writing $V=V_0(1+q)$ with $q$ smooth and supported in $I$. We take $\overline I$ on a strictly monotone attractive part of the well, away from the minimum. Put $B_j=a_j/\bar a_j$, with all three lengths finite at $V_0$. With the normalization $u_j(r)=r-a_j+o(1)$ the kernels for the changes in $H,B_j$ are
+\[
+ K_H=\frac{\sqrt{-W_0}}{2},\qquad
+ K_j=\frac{m_j W_0u_j^2}{\bar a_j}.
+\]
+Thus, for instance, the first variation of $B_3$ is $\int_I K_3 q\,dr$. Let $F$ be the span of the kernels of the quantities kept fixed, either $H$ alone or $H,B_1,B_2$. We use ordinary Lebesgue measure on $I$.
+
+\begin{thm}
+Let $D_p(t)$ be the infimum of $\|q\|_p$ subject to the fixed data, the exact change $B_3(V)-B_3(V_0)=t$ and preservation of a single strictly monotone flank on each side of the minimum. For $p=2,\infty$ and $1/p+1/p'=1$ we have
+\[
+ D_p(t)=\frac{|t|}{d_{p'}}+O(t^2),\qquad
+ d_{p'}=\min_{f\in F}\|K_3-f\|_{p'}>0
+\]
+as $t\to0$ from either side.
+\end{thm}
+\begin{proof}
+Independence gives positivity, since multiplication of the original kernels by $W_0$ preserves independence on $I$. The changes in the data differ from their first variations by $O(\|q\|_2^2)$. Indeed, iteration of the integral equation on the finite interval gives a remainder $O(\|q\|_1^2)$ in each transfer matrix. The length is a smooth quotient near the original matrix. For the action use $|\sqrt{1+y}-1-y/2|\le y^2/2$ for $y\ge-1$. The well stays negative on $I$ by monotonicity and the fixed endpoint values.
+
+Fix a minimizing $f$, which exists by finite dimensionality, and put $R=K_3-f$. Subtracting the linear combination of the fixed data gives
+\[
+ |t|\le d_{p'}\|q\|_p+O(\|q\|_p^2).
+\]
+For the lower bound we need only consider $\|q\|_p\le 2|t|/d_{p'}$.
+
+For the converse choose a direction $v$ by
+\[
+ v=\frac{R}{\|R\|_2^2}\quad(p=2),\qquad
+ v=\frac{\operatorname{sgn}R}{\|R\|_1}\quad(p=\infty).
+\]
+In the first case $R$ is orthogonal to $F$. In the second, $R$ is analytic on a neighborhood of $\overline I$ and has only finitely many zeros there. Differentiating the $L^1$ norm along $F$ therefore gives $\int_I v f_0=0$ for every $f_0\in F$. In both cases $\int_I v K_3=1$ and $\|v\|_p=1/d_{p'}$.
+
+We explain why smoothness and monotonicity cost nothing to first order. Cut $v$ to zero within $2\delta$ of the ends, extend by zero and convolve with a smooth probability density supported in $(-\delta,\delta)$ obtained by dilation. The result $v_\delta$ has no larger $p$-norm, differs from $v$ by $O(\delta)$ in $L^1$ since $v$ has bounded variation, and has derivative $O(1/\delta)$. Take $\delta=A|t|$ with $A$ fixed and sufficiently large. Then $q=t v_\delta$ preserves the strict sign of the derivative of the well, with a uniform margin, and meets all data up to $O(t^2)$.
+
+Finally choose fixed smooth test functions in $I$ giving an invertible matrix of variations. The data depend smoothly on $q$ in the uniform norm near zero, by the integral equation and the action formula. The inverse function theorem in the test coefficients, with $q$ as parameter, corrects the errors exactly with coefficients $O(t^2)$. This preserves the derivative sign and proves the upper bound.
+\end{proof}
+
+At the zero of the third length this gives a sharp acoustic consequence. With the same constraints and $\|q\|_p\le\varepsilon$ the supremum of the positive speeds satisfies
+\[
+ \sup\frac{c_3}{\bar c_3}=\sqrt{d_{p'}\varepsilon}+O(\varepsilon^{3/2}).
+\]
+Indeed the largest possible increase in $B_3$ is $d_{p'}\varepsilon+O(\varepsilon^2)$, by the two bounds just proved.
+
+For a numerical comparison take $I=(1.2r_0,3r_0)$, where $r_0=(D/C_6)^{1/4}$, and the same zero at $\Phi_3/\pi=24+3/8$. Use $r_0$ as unit of length. With $x=r/r_0$ and $k_j=195\sqrt{m_j/m_3}$ the radial equation is
+\[
+ U_j''=k_j^2(x^{-10}-x^{-6})U_j,\qquad
+ U_j(x)=x-a_j/r_0+o(1).
+\]
+Indeed $8\Phi_3/\pi=195$. In this coordinate the kernels for $B_j$ are $k_j^2(x^{-10}-x^{-6})U_j^2/(\bar a_j/r_0)$. For the action we can drop a common constant and use $\sqrt{x^{-6}-x^{-10}}/2$.
+
+For the least root mean square change we solve the Gram system for the projection of $K_3$ onto $F$. For the least peak change we instead minimize the integral of $|K_3-f|$. A candidate $f$ is optimal as soon as the integrals of $\operatorname{sgn}(K_3-f)$ against the fixed kernels vanish, by convexity. The program \texttt{sensitivity.py} evaluates the exact radial solutions with Kummer functions and checks these integrals by quadrature between successive changes of sign. The residual changes sign $32$ times for the action alone and $33$ times with both lengths fixed as well.
+
+The numerical coefficients below are per unit change of $B_3$. In the first two columns of results, $v$ is the direction minimizing the root mean square change. The last column gives the least possible peak over all directions.
+\[
+ \begin{array}{c|cc|c}
+ \text{Fixed data}&\|v\|_2/\sqrt{|I|}&\|v\|_\infty&1/d_1\\ \hline
+ H &0.02239&0.07266&0.03070\\
+ H,a_1,a_2 &0.10317&0.29059&0.12069
+ \end{array}
+\]
+Fixing the two lengths multiplies the least root mean square change by about $4.61$ and the least peak change by about $3.93$. These factors quantify the information supplied by the two measurements even at a point where they fail to determine the sign. They describe infinitesimal changes only. A linearized profile used at finite amplitude could destroy the monotonicity of the well.
+
+For fixed $H,a_1,a_2$ we plot the two optimal directions $v$ against $r/r_0$. The upper curve minimizes the mean square. The lower curve minimizes the peak and alternates between two levels of equal magnitude.
+
+\begin{center}
+\begin{tikzpicture}[x=7.15cm,y=5.8cm]
+\foreach \x in {1.2,1.5,1.8,2.1,2.4,2.7,3.0}{
+ \draw[gray!25] (\x,0.30) -- (\x,-0.30) (\x,-0.53) -- (\x,-0.81);
+ \node[below] at (\x,-0.82) {\small $\x$};}
+\node at (2.1,-0.983) {\small Radius $r/r_0$};
+\node[teal!85!black] at (2.1,0.398) {Least root mean square change};
+\foreach \y in {-0.3,-0.15,0,0.15,0.3}{
+ \draw[gray!30] (1.2,\y) -- (3,\y);
+ \node[left] at (1.2,\y) {\small $\y$};}
+\draw[gray] (1.2,0) -- (3,0);
+\draw[teal!85!black,thick] plot[smooth,tension=0.57] coordinates {
+(1.20000,0.26814) (1.20158,0.28786) (1.20316,0.28847) (1.20475,0.27004) (1.20635,0.23391) (1.20795,0.18256)
+(1.20956,0.11951) (1.21118,0.04905) (1.21280,-0.02405) (1.21443,-0.09483) (1.21607,-0.15853) (1.21771,-0.21086)
+(1.21936,-0.24834) (1.22101,-0.26851) (1.22268,-0.27014) (1.22435,-0.25327) (1.22602,-0.21925) (1.22771,-0.17062)
+(1.22940,-0.11093) (1.23109,-0.04451) (1.23280,0.02386) (1.23451,0.08929) (1.23623,0.14713) (1.23795,0.19331)
+(1.23969,0.22462) (1.24143,0.23896) (1.24317,0.23550) (1.24493,0.21469) (1.24669,0.17829) (1.24846,0.12919)
+(1.25024,0.07118) (1.25202,0.00870) (1.25382,-0.05350) (1.25562,-0.11076) (1.25742,-0.15883) (1.25924,-0.19420)
+(1.26106,-0.21437) (1.26290,-0.21802) (1.26474,-0.20512) (1.26658,-0.17693) (1.26844,-0.13587) (1.27030,-0.08535)
+(1.27218,-0.02947) (1.27406,0.02730) (1.27595,0.08046) (1.27784,0.12589) (1.27975,0.16010) (1.28166,0.18058)
+(1.28359,0.18593) (1.28552,0.17600) (1.28746,0.15191) (1.28941,0.11587) (1.29137,0.07107) (1.29334,0.02135)
+(1.29531,-0.02909) (1.29730,-0.07607) (1.29929,-0.11577) (1.30130,-0.14503) (1.30331,-0.16161) (1.30533,-0.16442)
+(1.30736,-0.15352) (1.30940,-0.13014) (1.31146,-0.09658) (1.31352,-0.05593) (1.31559,-0.01188) (1.31767,0.03169)
+(1.31976,0.07100) (1.32186,0.10272) (1.32397,0.12427) (1.32609,0.13399) (1.32822,0.13133) (1.33036,0.11685)
+(1.33251,0.09215) (1.33467,0.05972) (1.33685,0.02271) (1.33903,-0.01539) (1.34122,-0.05108) (1.34343,-0.08114)
+(1.34564,-0.10293) (1.34787,-0.11467) (1.35011,-0.11554) (1.35235,-0.10574) (1.35461,-0.08652) (1.35689,-0.05995)
+(1.35917,-0.02878) (1.36146,0.00386) (1.36377,0.03477) (1.36609,0.06099) (1.36842,0.08009) (1.37076,0.09037)
+(1.37311,0.09105) (1.37548,0.08233) (1.37785,0.06533) (1.38025,0.04198) (1.38265,0.01482) (1.38506,-0.01327)
+(1.38749,-0.03937) (1.38993,-0.06081) (1.39239,-0.07547) (1.39485,-0.08195) (1.39733,-0.07973) (1.39983,-0.06922)
+(1.40233,-0.05169) (1.40485,-0.02915) (1.40739,-0.00412) (1.40994,0.02064) (1.41250,0.04243) (1.41507,0.05888)
+(1.41766,0.06823) (1.42027,0.06950) (1.42289,0.06259) (1.42552,0.04834) (1.42817,0.02835) (1.43083,0.00488)
+(1.43351,-0.01940) (1.43620,-0.04175) (1.43891,-0.05962) (1.44163,-0.07095) (1.44437,-0.07439) (1.44712,-0.06948)
+(1.44989,-0.05668) (1.45268,-0.03736) (1.45548,-0.01363) (1.45830,0.01185) (1.46113,0.03621) (1.46399,0.05664)
+(1.46685,0.07074) (1.46974,0.07675) (1.47264,0.07384) (1.47556,0.06212) (1.47850,0.04274) (1.48145,0.01771)
+(1.48443,-0.01026) (1.48742,-0.03806) (1.49042,-0.06255) (1.49345,-0.08087) (1.49650,-0.09078) (1.49956,-0.09094)
+(1.50264,-0.08107) (1.50575,-0.06199) (1.50887,-0.03561) (1.51201,-0.00468) (1.51517,0.02747) (1.51835,0.05726)
+(1.52155,0.08131) (1.52477,0.09678) (1.52801,0.10170) (1.53127,0.09524) (1.53456,0.07782) (1.53786,0.05107)
+(1.54119,0.01772) (1.54453,-0.01870) (1.54790,-0.05423) (1.55130,-0.08490) (1.55471,-0.10720) (1.55815,-0.11843)
+(1.56161,-0.11708) (1.56509,-0.10297) (1.56859,-0.07737) (1.57212,-0.04281) (1.57568,-0.00291) (1.57925,0.03806)
+(1.58286,0.07559) (1.58648,0.10545) (1.59014,0.12418) (1.59381,0.12946) (1.59752,0.12041) (1.60125,0.09773)
+(1.60500,0.06364) (1.60878,0.02166) (1.61259,-0.02371) (1.61643,-0.06753) (1.62029,-0.10492) (1.62418,-0.13162)
+(1.62810,-0.14446) (1.63205,-0.14178) (1.63603,-0.12357) (1.64003,-0.09158) (1.64407,-0.04911) (1.64813,-0.00069)
+(1.65223,0.04841) (1.65635,0.09275) (1.66051,0.12733) (1.66470,0.14816) (1.66892,0.15271) (1.67317,0.14023)
+(1.67746,0.11185) (1.68178,0.07051) (1.68613,0.02064) (1.69052,-0.03233) (1.69494,-0.08253) (1.69939,-0.12430)
+(1.70389,-0.15288) (1.70841,-0.16490) (1.71298,-0.15882) (1.71758,-0.13510) (1.72221,-0.09620) (1.72689,-0.04630)
+(1.73160,0.00912) (1.73635,0.06389) (1.74114,0.11185) (1.74597,0.14756) (1.75085,0.16686) (1.75576,0.16744)
+(1.76071,0.14907) (1.76571,0.11365) (1.77075,0.06503) (1.77583,0.00861) (1.78096,-0.04930) (1.78613,-0.10216)
+(1.79134,-0.14395) (1.79661,-0.16986) (1.80192,-0.17684) (1.80727,-0.16397) (1.81268,-0.13262) (1.81813,-0.08621)
+(1.82363,-0.02996) (1.82919,0.02978) (1.83479,0.08624) (1.84045,0.13295) (1.84615,0.16456) (1.85192,0.17739)
+(1.85773,0.16991) (1.86360,0.14291) (1.86953,0.09942) (1.87552,0.04437) (1.88156,-0.01596) (1.88766,-0.07465)
+(1.89382,-0.12497) (1.90004,-0.16111) (1.90632,-0.17891) (1.91267,-0.17630) (1.91908,-0.15355) (1.92555,-0.11328)
+(1.93209,-0.06013) (1.93870,-0.00023) (1.94538,0.05950) (1.95212,0.11216) (1.95894,0.15167) (1.96583,0.17347)
+(1.97279,0.17507) (1.97982,0.15631) (1.98693,0.11942) (1.99412,0.06873) (2.00139,0.01015) (2.00874,-0.04947)
+(2.01617,-0.10320) (2.02368,-0.14481) (2.03127,-0.16948) (2.03896,-0.17443) (2.04673,-0.15915) (2.05459,-0.12552)
+(2.06254,-0.07757) (2.07058,-0.02097) (2.07872,0.03760) (2.08696,0.09129) (2.09529,0.13383) (2.10373,0.16032)
+(2.11226,0.16776) (2.12091,0.15542) (2.12966,0.12489) (2.13851,0.07991) (2.14748,0.02588) (2.15657,-0.03076)
+(2.16577,-0.08331) (2.17509,-0.12564) (2.18453,-0.15284) (2.19409,-0.16185) (2.20378,-0.15180) (2.21360,-0.12406)
+(2.22356,-0.08212) (2.23365,-0.03107) (2.24387,0.02293) (2.25424,0.07346) (2.26476,0.11458) (2.27542,0.14154)
+(2.28623,0.15133) (2.29720,0.14301) (2.30833,0.11782) (2.31963,0.07900) (2.33109,0.03134) (2.34272,-0.01934)
+(2.35453,-0.06699) (2.36651,-0.10596) (2.37869,-0.13177) (2.39105,-0.14155) (2.40361,-0.13441) (2.41637,-0.11148)
+(2.42933,-0.07579) (2.44250,-0.03181) (2.45589,0.01504) (2.46951,0.05911) (2.48335,0.09520) (2.49743,0.11914)
+(2.51175,0.12832) (2.52632,0.12195) (2.54114,0.10112) (2.55623,0.06864) (2.57159,0.02867) (2.58723,-0.01383)
+(2.60317,-0.05370) (2.61939,-0.08621) (2.63593,-0.10765) (2.65278,-0.11571) (2.66996,-0.10976) (2.68748,-0.09087)
+(2.70535,-0.06167) (2.72358,-0.02595) (2.74219,0.01182) (2.76118,0.04703) (2.78057,0.07551) (2.80037,0.09403)
+(2.82060,0.10066) (2.84128,0.09497) (2.86242,0.07803) (2.88404,0.05225) (2.90616,0.02104) (2.92879,-0.01164)
+(2.95196,-0.04180) (2.97569,-0.06587) (3.00000,-0.08116)
+};
+\node[orange!75!black] at (2.1,-0.432) {Least peak change};
+\begin{scope}[yshift=-3.886cm]
+\foreach \y in {-0.12,0,0.12}{
+ \draw[gray!30] (1.2,\y) -- (3,\y);
+ \node[left] at (1.2,\y) {\small $\y$};}
+\draw[orange!75!black,thick] (1.2,0.120692)
+-| (1.212860,-0.120692) -| (1.232891,0.120692) -| (1.253149,-0.120692) -| (1.274198,0.120692) -| (1.295534,-0.120692) -| (1.317844,0.120692)
+-| (1.340428,-0.120692) -| (1.364164,0.120692) -| (1.387957,-0.120692) -| (1.412944,0.120692) -| (1.437173,-0.120692) -| (1.462400,0.120692)
+-| (1.486795,-0.120692) -| (1.514380,0.120692) -| (1.543393,-0.120692) -| (1.576013,0.120692) -| (1.610243,-0.120692) -| (1.647717,0.120692)
+-| (1.687197,-0.120692) -| (1.730173,0.120692) -| (1.775842,-0.120692) -| (1.825677,0.120692) -| (1.879181,-0.120692) -| (1.937950,0.120692)
+-| (2.001806,-0.120692) -| (2.072656,0.120692) -| (2.150762,-0.120692) -| (2.238655,0.120692) -| (2.337363,-0.120692) -| (2.450661,0.120692)
+-| (2.581151,-0.120692) -| (2.735316,0.120692) -| (2.919569,-0.120692) -- (3,-0.120692);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+The relative change of the well is $t v$ to first order. The vertical segments in the lower picture mark the switches. Smoothing the switches and cutting off at the ends, with the small corrections in the proof, gives admissible smooth perturbations.
+
+\section{Prescribing the scattering lengths}
+
+How much freedom is left if we insist that the potential have just one well? We can answer this question for deep wells. The important point is that we can prescribe the action as well as the scattering lengths. Thus even exact knowledge of the common action, and hence of all the semiclassical phases, can leave the exact scattering data completely undetermined.
+
+\begin{thm}
+Let $V_0(r)=D/r^{10}-C_6/r^6$, with $D,C_6>0$, and fix $[a,b]$ inside the negative region of $V_0$, with its minimum in $(a,b)$. Fix distinct masses $m_1,\ldots,m_N>0$. For every sufficiently large $H$ and every list of $N$ values in $\mathbb R\cup\{\infty\}$ there is a smooth potential $V$ with
+\[
+ V=V_0\quad\text{outside }[a,b],\qquad V<0\quad\text{on }[a,b],
+ \qquad \int_0^\infty\sqrt{(-W)_+}\,dr=H,\qquad W=V/\hbar^2,
+\]
+having the prescribed scattering lengths at the given masses. It decreases strictly up to a nondegenerate minimum and increases strictly thereafter. The threshold for $H$ is independent of the prescribed values.
+\end{thm}
+
+The idea is to use a sequence of increasingly deep steps followed by a single return to the outer potential. On each step the solutions of $-u''+m_jWu=0$ are ordinary oscillations. We must control these oscillations at $N$ frequencies, with the same steps, while fitting the whole construction into an interval of fixed length. We give the details of the argument. For background on control on Lie groups and on recurrence in systems of oscillators, see Jurdjevic and Sussmann \cite{Jurdjevic} and Genoni and collaborators \cite{Genoni}.
+
+Write $\omega=\sqrt{-W}$ in the well, $\lambda_j=\sqrt{m_j}$, and use the coordinates
+\[
+ y_j=\begin{pmatrix}\sqrt{\omega}\,u_j\\ u'_j/(\lambda_j\sqrt{\omega})\end{pmatrix},
+ \qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ P=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+On a constant step of length $t/\omega$ the forward transfer is $\exp(t\lambda_j J)$. At a jump multiplying $\omega$ by $e^{2s}$, continuity of $u_j,u'_j$ gives the transfer $\exp(sP)$. We take $s,t>0$.
+
+Record the \emph{inverse} transfers in $G={\rm SL}_2(\mathbb R)^N$, so that products are taken in chronological order. We also record half the logarithm $A$ of the ratio of final to initial frequency $\omega$, the physical length multiplied by the initial $\omega$, denoted by $L$, and the action $T=\int\omega\,dr$ on the steps. Concatenation gives the group law
+\[
+ (g,A,L,T)(h,B,M,U)=(gh,A+B,L+e^{-2A}M,T+U)
+\]
+on $G\times\mathbb R^3$. The two elementary operations are the positive flows of
+\[
+ X=\big((-\lambda_j J)_j,0,1,1\big),\qquad
+ Y=\big((-P)_j,1,0,0\big).
+\]
+We call a finite product of these flows regular at some choice of positive times if the differential with respect to the times maps onto the whole tangent space of this group.
+
+\begin{lem}
+Fix $\tau>0$. For every sufficiently large $T$ one can choose $A>0$ and $L\geq\tau$ such that every $(g,A,L,T)$ with $g\in{\rm SO}(2)^N$ is given by a regular product. We can require that the first and last operations be constant steps.
+\end{lem}
+
+\begin{proof}
+First, $X,Y$ generate the full Lie algebra. In the projection to $G$ we have $(P)_j$ and $(\lambda_j J)_j$. Bracketing the former with the latter gives $(\lambda_j S)_j$ up to a factor, with $S$ the symmetric matrix with zero diagonal and both other entries equal to one. Bracketing again with $(\lambda_j J)_j$ gives $(\lambda_j^2 P)_j$. Repetition gives $(\lambda_j^{2k} P)_j$ for every $k\geq 0$. The Vandermonde determinant separates the $N$ copies of $P$, and then the brackets separate the other two matrices as well. The Lie algebra of $G$ equals its own commutator algebra, whereas the last three coordinates form a solvable algebra with vanishing second derived algebra. Taking commutators twice therefore gives the entire Lie algebra of $G$ with last three coordinates zero. In the remaining coordinates $X,Y$ and their bracket span $\mathbb R^3$.
+
+There exists a regular product with positive times. Indeed choose a product $w$ of maximal differential rank and translate the image of its differential to the identity by right multiplication by $w^{-1}$. Appending an arbitrary product $v$ and a final flow $\exp(tZ)$, $Z=X,Y$, preserves all these directions and adds $\operatorname{Ad}_{wv}Z$. By maximality all these vectors already belong to the image. The span of $\operatorname{Ad}_v Z$ over all $v$, including the empty product, contains $X,Y$ and is invariant under the adjoint actions of both positive flows. Differentiating at zero proves invariance under brackets with $X,Y$, so this span is the entire algebra. Applying the invertible map $\operatorname{Ad}_w$ proves the assertion.
+
+Next the projected products are dense in $G$. Denote the projected generators by $X_0,Y_0$. By recurrence on the compact rotation group, the closure contains $\exp(tX_0)$ also for negative $t$. To reverse the jumps, for each subset $F\subset\{1,\ldots,N\}$ put
+\[
+ t_F=\sum_{j\in F}\frac{\pi}{2\lambda_j}.
+ \qquad\text{Then}\qquad
+ \sum_F \operatorname{Ad}_{\exp(t_F X_0)}Y_0=0.
+\]
+Indeed, in component $j$ the terms pair off by toggling membership of $j$, since a quarter turn conjugates $P$ to $-P$. Thus $-Y_0$ is the sum over the nonempty subsets. The Lie product formula gives $\exp(-sY_0)$ in the closure for $s>0$. The two full flows generate a dense subgroup by the Lie algebra calculation and connectedness of $G$.
+
+The image near a regular product is open and consists of values attained regularly. By multiplying on the right by a fixed product whose projection is sufficiently close to the inverse of the initial projection, we obtain such an open set above the identity. It contains
+\[
+ U\times\{A_0\}\times\{L_0\}\times I
+\]
+for a symmetric neighborhood $U$ of the identity in $G$, some $A_0,L_0>0$ and a bounded open interval $I$ of positive actions. For all large $k$, $U^k$ contains $\mathrm{SO}(2)^N$ by connectedness and compactness. In these $k$ products the common rise is $kA_0$, the common scaled length is $L_0\sum_{i=0}^{k-1}e^{-2iA_0}$, and the available actions fill $kI$. Prefix and suffix a constant step of fixed action $\tau$ each. These rotations preserve the set of attainable rotations, $L\geq\tau$, and the intervals $2\tau+kI$ cover a half-line. All products used here remain regular, since multiplication by a fixed element is a diffeomorphism.
+\end{proof}
+
+It remains to pass from rotations to scattering lengths, and then to remove every discontinuity while keeping the data exact.
+
+\begin{proof}[Proof of the theorem]
+Subtract the fixed exterior action from $H$ to obtain $T$. Choose $A,L$ by the lemma with $L>(b-a)\max(\sqrt{-V_0(a)},\sqrt{-V_0(b)})/\hbar$. Set
+\[
+ \omega_{\rm in}=\frac{L}{b-a},\qquad
+ \omega_{\rm out}=e^{2A}\omega_{\rm in}.
+\]
+Thus the steps fill $[a,b]$ exactly, with an upward jump of $\omega$ at $a$ and a downward jump at $b$. For each mass, the regular solution at the origin determines a line of Cauchy data at $a$. The desired scattering length $\alpha$ determines a line at $b$ by following the solution asymptotic to $r-\alpha+o(1)$ backwards from infinity, using $1+o(1)$ for $\alpha=\infty$. Express these lines in the coordinates $y_j$ using $\omega_{\rm in}$ and $\omega_{\rm out}$ respectively. A rotation carries the second line to the first. The lemma realizes all these rotations at once.
+
+Merge consecutive operations of the same kind, which preserves regularity since their parameters enter only through their sum. Restrict parameters to the level set of $A,L$. Regularity implies that the resulting map to $(g,T)$ is still a submersion. Equivalently, we can use the inverse transfers in the original coordinates $(u_j,u'_j)$, since the changes of coordinates at the two ends are now fixed.
+
+Replace each jump by a smooth monotone transition of width $\delta$ using a fixed cutoff flat at both ends. At $a,b$ interpolate on the inside to the original exterior profile $\sqrt{-V_0}/\hbar$, extended a short way into the interval. The slopes of this profile and the strict inequalities at the ends ensure monotonicity on both transitions. These smoothed transfer and action maps converge in $C^1$ in the parameters to the original maps. Indeed each interior transition in coordinates translated to its starting point has transfer $1+O(\delta)$ and action $O(\delta)$, with the same estimates for the errors after differentiation in the step heights, by the integral equation on that short interval. The end transitions are fixed, and the intervening constant lengths change by fixed multiples of $\delta$. These estimates hold in a neighborhood with all step lengths bounded away from zero.
+
+Fix a point inside the last plateau, common to that neighborhood. The smoothed $\omega$ is nondecreasing up to this point and nonincreasing afterwards. Mix into it a small positive proportion of a fixed smooth positive profile matching the exterior near both ends, with strictly signed slopes on the two sides of the chosen point and a nondegenerate maximum there. Such a profile is obtained by joining the end pieces monotonically to a sufficiently high quadratic maximum with smooth cutoffs. For fixed $\delta$ this mixing changes the maps arbitrarily little in $C^1$. On a transverse slice where the original map to transfers and action has invertible differential, the inverse function theorem now gives the original target exactly for all sufficiently small $\delta$ and then sufficiently small mixing proportion. Taking $V=-\hbar^2\omega^2$ on the interval finishes the proof.
+\end{proof}
+
+The construction allows very steep slopes and gives no small upper bound on the action required. Its conclusion concerns the information supplied by a single well and a fixed tail alone. Additional quantitative information on the shape of the well can therefore matter even when the action is known exactly.
+
+\section{What can be inferred for francium?}
+
+We return to the three neutral isotopes. In their electronic ground state the atoms have one valence electron outside a closed shell. The nuclear spins are $9/2,5/2,3/2$, respectively, according to Sansonetti \cite{Sansonetti}. Coupling to the electronic angular momentum $1/2$ gives integer total spins, so the three gases are bosonic. The spin channel still matters. Singlet and triplet molecular potentials and hyperfine coupling enter a realistic collision calculation. For a discussion of these issues in alkali gases see Chin and collaborators \cite{Chin}.
+
+In a scalar triplet model, using $C_6=5256$ in atomic units, we obtain the following scales. The last column is evaluated at $n=10^{14}\,{\rm cm}^{-3}$.
+\[
+ \begin{array}{c|c|c|c}
+ \text{Isotope}&\bar a/a_0&\bar a\ ({\rm nm})&\bar c\ ({\rm mm/s})\\ \hline
+ ^{211}{\rm Fr}&101.35&5.36&0.781\\
+ ^{221}{\rm Fr}&102.54&5.43&0.750\\
+ ^{223}{\rm Fr}&102.77&5.44&0.744
+ \end{array}
+\]
+These numbers have a simple interpretation. The speed at a positive length $a$ is obtained by multiplying the last column by $\sqrt{a/\bar a}$. For example, the calculated triplet length near $52a_0$ for $^{223}$Fr of \"Ozt\"urk and \"Oz\c celik \cite{Ozturk} would give about $0.53$ mm/s. This number and the interval in the two-isotope test use different assumptions on the well. Neither is an observation.
+
+We can make the distinction between precision and model dependence quite concrete. Let $m_1<m_2<m_3$ be the three masses and put $r=\sqrt{m_2/m_1}$, $s=\sqrt{m_3/m_1}$. Suppose one has selected compatible lifts of the first two angles, but one is unsure of a common additive phase. In this case even the affine model requires two observations.
+
+\begin{prop}
+Suppose $\alpha_j=f(\sqrt{m_j/m_1})$ for a twice continuously differentiable real lift satisfying $|f''|\le M$ on $[1,s]$. Given lifted observations $b_j$ of $\alpha_j$ with errors at most $\varepsilon_j$ for $j=1,2$, put
+\[
+ \lambda=\frac{s-1}{r-1},\qquad B=(1-\lambda)b_1+\lambda b_2.
+\]
+Then the third angle satisfies
+\[
+ |\alpha_3-B|\le(\lambda-1)\varepsilon_1+\lambda\varepsilon_2+
+       \frac M2(s-1)(s-r).
+\]
+The bound is sharp over this class of real lifts.
+\end{prop}
+\begin{proof}
+Subtract the line interpolating $f$ at $1,r$ and apply the divided difference mean value theorem at $1,r,s$. The two error terms are bounded separately. Taking a quadratic with second derivative $M$ and opposite extreme errors gives equality.
+\end{proof}
+
+For the masses in question $\lambda\simeq1.19743$, and the coefficient of $M$ is about $0.0000651$. An error of one whole turn in the difference of the two lifts, however, displaces the predicted third angle by $(\lambda-1)\pi\simeq0.620$ radians modulo $\pi$. The small extrapolation distance is useful only after resolving this ambiguity.
+
+For instance, take any certified radius $d$ for the third angle about $B$. If $[B-d,B+d]$ lies inside $(-\pi/2,\pi/4)$ after subtraction of a common multiple of $\pi$, one obtains
+\[
+ \bar c_3\sqrt{1-\tan(B+d)}\le c_3\le
+ \bar c_3\sqrt{1-\tan(B-d)}.
+\]
+This test can be applied separately on every compatible branch, taking the union of the answers. If the interval crosses a zero one loses a positive lower bound. If it crosses a pole one must return to the collision problem before using a dilute gas formula.
+
+\begin{question}
+For a class of francium potentials constrained by molecular spectroscopy, can one bound the curvature of the lifted phase in $\sqrt m$ and the number of admissible turns tightly enough to decide the sign at $^{223}$Fr?
+\end{question}
+
+The local variation result shows why a general smoothness assumption is insufficient. A quantitative restriction could come from a family of electronic potential curves with errors supplied on the whole attractive region. It would also be useful to decide directly when the scalar model is adequate.
+
+\begin{question}
+For specified hyperfine states of the three isotopes, what part of the mass comparison survives the elimination of closed collision channels?
+\end{question}
+
+Here is a partial answer. Work in a fixed real channel space, with one open direction $e$ of norm $1$. Write $W_m(r)$ for a symmetric matrix potential in units of $\hbar^2$ including the thresholds, measured from the open threshold. Assume a regular origin, a unique regular normalized solution and the asymptotics
+\[
+ -U_m''+mW_m U_m=0,\qquad U_m(0)=0,\qquad
+ U_m(r)=(r-a(m))e+O(r^{-3}),\qquad U_m'=e+O(r^{-4}).
+\]
+We assume smooth dependence on $m$ locally on the interval considered, with these remainder bounds also for derivatives of the remainders. For example, the following computation applies to finite range couplings with constant positive closed thresholds outside the coupling region, a van der Waals open tail and nonsingular matching at the given masses.
+
+\begin{thm}
+Set $g(m)=-a(m)/m$. For the channel problem above we have
+\[
+ \begin{split}
+ g[x,y]={}&\int_0^\infty \left\langle \frac{U_x'-e}{x},
+                                     \frac{U_y'-e}{y}\right\rangle dr\\
+ &-\int_0^\infty \left\langle U_x,\frac{W_y-W_x}{y-x}\,U_y\right\rangle dr
+ \end{split}
+\]
+whenever the integrals converge, using the derivative on the diagonal. In particular $g$ is operator monotone if the matrix potential is independent of mass, or more generally if $W_m=W_*+Q/m$ with $Q(r)$ positive semidefinite and all the displayed integrals convergent.
+\end{thm}
+\begin{proof}
+Put $D=\int\langle U_x'-e,U_y'-e\rangle dr$. Integrating $\langle U_x,U_y''\rangle$ on the half-line with the boundary term at infinity taken by a limit gives
+\[
+ y\int\langle U_x,W_y U_y\rangle dr=a(y)-D.
+\]
+Exchange $x,y$ and use symmetry of the matrices. Dividing by the respective masses and subtracting gives the assertion. The same computation with a differentiated solution gives the diagonal identity. For $W_*+Q/m$ the second line of the formula contributes the Gram kernel of $Q^{1/2}U_x/x$, with a plus sign. Thus the sum satisfies the L\"owner criterion.
+\end{proof}
+
+The argument allows several distinct mass scales. For example, take real matrices $B_j(r)$ and symmetric matrices $T_j(r)\geq0$, independent of the mass, and set
+\[
+ W_m=W_*+\sum_{j=1}^k B_j^t(T_j+mI)^{-1}B_j.
+\]
+By the resolvent identity the additional term in $g[x,y]$ is the sum of the Gram kernels of $(T_j+xI)^{-1}B_j U_x$. Thus the same operator monotonicity holds under the stated asymptotic and integrability assumptions. Taking $T_1=0$ and $B_1=Q^{1/2}$ recovers the inverse mass correction.
+
+In particular the extra channel amplitudes themselves cause no difficulty for a common matrix potential. With an isotope-dependent potential the exact diagonal criterion for $mc(m)^2$ to have negative derivative on a positive branch becomes
+\[
+ m^2\int_0^\infty \langle U_m,(\partial_m W_m)U_m\rangle dr
+ <\int_0^\infty |U_m'-e|^2\,dr.
+\]
+This test requires a common choice of channels, including the same open direction. Different nuclear spins can change even the dimension of the space, so one must justify this identification for the particular hyperfine states being compared.
+
+For a direct test, suppose all three isotopes lie on one positive branch at the same density. Whenever the mass comparison holds, the leading dilute gas speeds satisfy
+\[
+ c_{223}\leq\min\left(\sqrt{m_1/m_3}\,c_{211},\sqrt{m_2/m_3}\,c_{221}\right)
+ <\min(0.97267\,c_{211},0.99550\,c_{221}).
+\]
+A violation would call into question the common branch, the mass dependence of the interaction or the dilute gas approximation. Given only the first two speeds, this test supplies an upper bound on the third. A sharper prediction requires independent information on the molecular well.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\bibitem{Rubidium} Astra and Lynx, Sound speed in a Lieb-Liniger gas of rubidium atoms, \mbox{hexagon:2612.05570} (2026).
+\bibitem{Bloch} I. Bloch, J. Dalibard and W. Zwerger, Many-body physics with ultracold gases, Rev. Mod. Phys. \textbf{80} (2008), 885-964.
+\bibitem{Bohn} J.L. Bohn and R.R.W. Wang, Probability distributions of atomic scattering lengths, Can. J. Phys. \textbf{103} (2025), 81-88.
+\bibitem{Borkowski} M. Borkowski, P.S. \.Zuchowski, R. Ciury{\l}o, P.S. Julienne, D. K\k{e}dziera, {\L}. Mentel, P. Tecmer, F. M\"unchow, C. Bruni and A. G\"orlitz, Scattering lengths in isotopologues of the RbYb system, Phys. Rev. A \textbf{88} (2013), 052708.
+\bibitem{Cherny} A.Yu. Cherny and A.A. Shanenko, The kinetic and interaction energies of a trapped Bose gas: beyond the mean field, Phys. Lett. A \textbf{293} (2002), 287-292.
+\bibitem{Chin} C. Chin, R. Grimm, P. Julienne and E. Tiesinga, Feshbach resonances in ultracold gases, Rev. Mod. Phys. \textbf{82} (2010), 1225-1286.
+\bibitem{Croquette} L. Croquette, A. Lagno, A. Jamison and S. Malbrunot-Ettenauer, Developing photoassociation spectroscopy of francium molecules, APS DAMOP, abstract C09.7 (2026).
+\bibitem{Derevianko} A. Derevianko, W.R. Johnson, M.S. Safronova and J.F. Babb, High-precision calculations of dispersion coefficients, static dipole polarizabilities, and atom-wall interaction constants for alkali-metal atoms, Phys. Rev. Lett. \textbf{82} (1999), 3589-3592.
+\bibitem{Eckhardt} J. Eckhardt and A. Kostenko, The inverse spectral problem for indefinite strings, Invent. Math. \textbf{204} (2016), 939-977.
+\bibitem{Flambaum} V.V. Flambaum, G.F. Gribakin and C. Harabati, Analytical calculation of cold-atom scattering, Phys. Rev. A \textbf{59} (1999), 1998-2005.
+\bibitem{Genoni} M.G. Genoni, A. Serafini, M.S. Kim and D. Burgarth, Dynamical recurrence and the quantum control of coupled oscillators, Phys. Rev. Lett. \textbf{108} (2012), 150501.
+\bibitem{Gomez} F.J. G\'omez and J. Sesma, Scattering length for Lennard-Jones potentials, Eur. Phys. J. D \textbf{66} (2012), 6.
+\bibitem{Gribakin} G.F. Gribakin and V.V. Flambaum, Calculation of the scattering length in atomic collisions using the semiclassical approximation, Phys. Rev. A \textbf{48} (1993), 546-553.
+\bibitem{Jurdjevic} V. Jurdjevic and H.J. Sussmann, Control systems on Lie groups, J. Differential Equations \textbf{12} (1972), 313-329.
+\bibitem{Kato} T. Kato, Perturbation theory for linear operators, 2nd edition, Springer (1976).
+\bibitem{Kitagawa} M. Kitagawa, K. Enomoto, K. Kasa, Y. Takahashi, R. Ciury{\l}o, P. Naidon and P.S. Julienne, Two-color photoassociation spectroscopy of ytterbium atoms and the precise determinations of $s$-wave scattering lengths, Phys. Rev. A \textbf{77} (2008), 012719.
+\bibitem{Lagno} A. Lagno, Progress towards FrAg molecules for nuclear CP violation, M.Sc. thesis, University of Waterloo (2025).
+\bibitem{Letac} G. Letac, Which functions preserve Cauchy laws?, Proc. Amer. Math. Soc. \textbf{67} (1977), 277-286.
+\bibitem{Liu} T. Liu, Universal beta incidence angles: Cauchy rigidity and infinite arrangements, \href{https://arxiv.org/abs/2609.00603}{\mbox{arXiv:2609.00603}} (2026).
+\bibitem{Lutz} J.J. Lutz and J.M. Hutson, Deviations from Born-Oppenheimer mass scaling in spectroscopy and ultracold molecular physics, J. Mol. Spectrosc. \textbf{330} (2016), 43-56.
+\bibitem{McCullagh} P. McCullagh, M\"obius transformation and Cauchy parameter estimation, Ann. Statist. \textbf{24} (1996), 787-808.
+\bibitem{DLMF} National Institute of Standards and Technology, Digital Library of Mathematical Functions, Chapters 10 and 13, \url{https://dlmf.nist.gov/}.
+\bibitem{Ozturk} M.K. \"Ozt\"urk and S. \"Oz\c celik, Calculations of the elastic scattering properties of ultra-cold francium isotopes, J. Low Temp. Phys. \textbf{138} (2005), 1093-1104.
+\bibitem{Pade} J. Pade, Exact scattering length for a potential of Lennard-Jones type, Eur. Phys. J. D \textbf{44} (2007), 345-350.
+\bibitem{Pillai} N.S. Pillai and X.-L. Meng, An unexpected encounter with Cauchy and L\'evy, Ann. Statist. \textbf{44} (2016), 2089-2097.
+\bibitem{PS} L. Pitaevskii and S. Stringari, Bose-Einstein condensation and superfluidity, Oxford University Press (2016).
+\bibitem{Pitman} E.J.G. Pitman and E.J. Williams, Cauchy-distributed functions of Cauchy variates, Ann. Math. Statist. \textbf{38} (1967), 916-918.
+\bibitem{Sansonetti} J.E. Sansonetti, Spectroscopic data for neutral francium (Fr I), J. Phys. Chem. Ref. Data \textbf{36} (2007), 497-507.
+\bibitem{Simon} B. Simon, Loewner's theorem on monotone matrix functions, Springer (2019).
+\bibitem{vanKempen} E.G.M. van Kempen, S.J.J.M.F. Kokkelmans, D.J. Heinzen and B.J. Verhaar, Interisotope determination of ultracold rubidium interactions from three high-precision experiments, Phys. Rev. Lett. \textbf{88} (2002), 093201.
+\bibitem{Verhaar} B.J. Verhaar, E.G.M. van Kempen and S.J.J.M.F. Kokkelmans, Predicting scattering properties of ultracold atoms: Adiabatic accumulated phase method and mass scaling, Phys. Rev. A \textbf{79} (2009), 032711.
+\bibitem{Williams} E.J. Williams, Cauchy-distributed functions and a characterization of the Cauchy distribution, Ann. Math. Statist. \textbf{40} (1969), 1083-1085.
+\end{thebibliography}
+\end{document}
